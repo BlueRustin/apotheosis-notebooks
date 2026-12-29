@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>Apotheosis Notes</title><style>*{box-sizing:border-box}html{background:#090a0b;color:#f3f4f5;color-scheme:dark;font:16px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--line:#ffffff1a;--dim:#a1a5ab;--ice:#c5ddea}body{margin:0}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;color:var(--dim);border-radius:9px;padding:9px 10px;font-size:14px;font-weight:500;transition:color .18s,background .18s,transform .18s}button:is(:hover,:focus-visible,.on){color:#fff;background:#ffffff0d}button:active{transform:scale(.96)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,nav,.row,.crumb,.stats,#dock,.search{display:flex;align-items:center}
+header{justify-content:space-between;height:76px;padding:0 3.6%;position:sticky;top:0;z-index:4;background:#090a0bf2;backdrop-filter:blur(16px)}
+nav{gap:5px}#brand{font-size:19px;font-weight:600;color:white;letter-spacing:-.8px;background:none;padding:0}#brand svg{height:30px;width:30px}#brand span{color:#90949a;font-weight:400;margin-left:-3px}
+#status{font-size:13px;color:#91969c;margin-right:18px}#library{color:#dedfe1}#more svg{stroke-width:3}
+main{width:min(748px,89%);margin:44px auto 0;padding-bottom:160px}
+.crumb{justify-content:space-between;margin-bottom:11px}
+#move{padding-left:0;font-weight:400;text-align:left}#move svg{width:14px;color:#777c83}#move svg:first-child{width:17px;color:#b4c9db}
+#star.on{color:#efc993;background:none}#star.on svg{fill:currentColor}
+textarea#title{display:block;resize:none;overflow:hidden;letter-spacing:-.045em;font-weight:600;font-size:clamp(32px,3.25vw,46px);line-height:1.23;background:transparent;border:0;padding:0;width:100%;outline:0;margin:0 0 23px}
+#cover{position:relative;overflow:hidden;border-radius:11px;margin:0 0 23px}
+canvas{width:100%;display:block;image-rendering:pixelated}#changeCover{position:absolute;bottom:10px;right:10px;background:#111b;backdrop-filter:blur(15px);color:white;opacity:0}#cover:hover button,#changeCover:focus-visible{opacity:1}
+article{font-size:18px;line-height:1.78;letter-spacing:.002em;color:#d9dbdf;min-height:36vh;outline:none;overflow-wrap:anywhere;caret-color:#f5d8a5}
+article>*{scroll-margin:100px}article p,article div{margin:0 0 .87em}article h2,article h3{font-weight:600;line-height:1.35;letter-spacing:-.025em;color:#f6f7f8;margin:1.45em 0 .6em}article h2{font-size:1.38em}article h3{font-size:1.15em}
+article>*:first-child{margin-top:0}article blockquote{border-left:2px solid #a2aebc;color:#c4c8cf;margin:1.4em 0;padding:2px 0 2px 20px;font-size:1.02em}article b,article strong{font-weight:620;color:white}
+article li{padding:3px 0 3px .4em}article li::marker{color:#9ba8b4}article ol,article ul{padding-left:1.45em}
+mark{border-radius:3px;padding:1px 2px;color:#f5e4b2;background:#594721}
+article img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:9px;cursor:pointer}
+article img:hover{outline:1px solid var(--ice)}a{color:var(--ice);text-underline-offset:4px}
+article:empty:before,article:has(>br:only-child):before{content:attr(data-placeholder);color:#747a82;pointer-events:none}
+::selection{background:#435473;color:white}
+.stats{margin-top:40px;padding:12px 0;border-top:1px solid var(--line);justify-content:space-between;color:#92969b;font-size:13px}
+#dock,.popup,dialog{background:#17181af7;box-shadow:0 18px 55px #0009,inset 0 1px #ffffff08;border:1px solid #ffffff22;backdrop-filter:blur(15px)}
+#dock{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:17px;gap:2px;padding:6px;z-index:5;max-width:96%;overflow-x:auto;scrollbar-width:none}
+#dock button{padding:9px;white-space:nowrap;height:37px;min-width:35px;color:#c9ccd1;flex:none}
+#dock .on{background:#ffffff18;color:white}
+#dock svg{transform:translateY(calc(-2px * var(--lift,0))) scale(calc(1 + .19 * var(--lift,0)));transition:transform .2s ease-out}
+#dock button[data-tool=highlight]{color:#f5cf79}
+hr{border:0;border-top:1px solid var(--line);margin:6px}
+#dock hr{height:20px;width:1px;flex:none;background:#ffffff24;margin:0 5px}
+.popup{position:fixed;z-index:6;width:225px;padding:6px;border-radius:14px;max-height:70svh;overflow:auto;animation:rise .18s}
+.popup button{width:100%;justify-content:flex-start;color:#dcdee2;gap:12px}
+.swatch{height:14px;width:14px;border-radius:4px}
+@keyframes rise{from{opacity:.15;translate:0 7px}}
+dialog{margin:auto;color:white;padding:24px;width:min(480px,93%);border-radius:18px;max-height:88svh;animation:rise .26s ease-out}
+dialog::backdrop{background:#030406af;backdrop-filter:blur(5px)}
+dialog h2{font-size:22px;font-weight:550;letter-spacing:-.65px;margin:0 auto 0 0}
+.row{gap:7px}.primary{background:#f3f4f5;color:#111;font-weight:600;padding:10px 15px}.primary:hover,.primary:focus-visible{background:white;color:black}
+input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:#ffffff04;font-size:15px;padding:10px}
+option{background:#171819}label{display:block;margin:18px 0;color:#bcbfc4;font-size:14px}label input{margin-top:6px;color:white}
+#drawer{position:fixed;inset:0 auto 0 0;border-radius:0;margin:0;max-height:none;height:100dvh;width:min(415px,100%);max-width:none;animation:slide .28s cubic-bezier(.2,.8,.3,1)}
+#drawer[open]{display:flex;flex-direction:column}
+@keyframes slide{from{transform:translateX(-100%)}}
+.search{border:1px solid var(--line);border-radius:9px;margin:19px 0 12px;padding-left:12px;background:#0002}
+.search i{display:flex;color:#aaa}.search input{border:none;outline:none;background:none}.search:focus-within{border-color:#9299a2}
+#tabs{gap:0;margin-bottom:14px}#tabs button{font-size:13px;padding:8px 10px}
+#subjectFilter{font-size:14px}#entries{flex:1;overflow:auto;margin:14px -6px 0;scrollbar-width:thin}
+.entry{display:flex;align-items:center;border-bottom:1px solid var(--line)}.entry>button:first-child,#inside .jump{flex:1;flex-direction:column;align-items:start;text-align:left;padding:14px 8px;min-width:0;overflow-wrap:anywhere;font-size:15px;color:#e2e5e8}
+small{font-size:13px;color:#9ca2a9;font-weight:400}
+.entry svg{width:15px;height:15px}.entry .on svg{color:#edcc8d;fill:currentColor}
+.entry .excerpt{font-weight:400;font-size:13px;color:#a1a6af;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.base{padding-top:15px;justify-content:space-between}.base button{padding:10px;font-size:13px}
+#inside{margin-top:18px}#inside .jump{display:block;width:100%;border-bottom:1px solid var(--line)}.jump small{display:block;margin-bottom:5px}
+#toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%);background:#2b2e32;border-radius:10px;padding:12px 18px;font-size:14px;z-index:7}
+.focus header>*:first-child,.focus nav>*:not(#focus),.focus #dock,.focus .stats,.focus .crumb{display:none}.focus header{justify-content:end;height:48px;background:none;backdrop-filter:none}
+[hidden]{display:none!important}
+@media(max-width:680px){
+header{height:60px;padding:0 4%}nav{gap:0}#brand{font-size:17px}#brand svg{width:25px}#brand span,#status{display:none}nav button{padding:8px}#library{font-size:0;gap:0}
+main{margin-top:26px}article{font-size:17px;line-height:1.7}textarea#title{margin-bottom:18px}#cover{margin-bottom:15px}canvas{height:116px;object-fit:cover}
+#dock{bottom:10px;padding:4px;gap:0}#dock button{min-width:32px;padding:7px}#dock hr{margin:0 2px}
+#drawer{padding:18px}#tabs button{padding:8px}.base button{padding:9px}
+}
+@media print{html,body{background:white;color:#111}header,#dock,.stats,#star,#changeCover,dialog,.popup,#toast{display:none!important}main{width:100%;margin:0;padding:0}#title,article,article *,.crumb button{color:#161616!important}article{font-size:12pt}article h2,article h3{break-after:avoid}img,blockquote,li{break-inside:avoid}mark,span,canvas{print-color-adjust:exact;-webkit-print-color-adjust:exact}textarea#title{font-size:24pt;height:auto!important}#cover{margin:12pt 0}button{padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#recall{display:none}
+.recalling #recall{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;border-radius:17px;background:#18191b;padding:7px 8px 7px 18px;white-space:nowrap;border:1px solid var(--line);box-shadow:0 5px 28px #0008}
+.recalling #dock,.recalling nav,.recalling .stats,.recalling .crumb,.recalling #changeCover{display:none}
+article .masked,article .masked *{color:transparent!important;background:#4a463b!important;border-radius:4px;cursor:pointer;user-select:none}
+article .masked:hover{outline:1px solid #e5c980}
+body:not(.focus):not(.recalling):after{content:"";position:fixed;inset:auto 0 0;height:120px;background:linear-gradient(transparent,#090a0bce 54%,#090a0b);pointer-events:none}
+@media print{body:after,#recall{display:none!important}article span,article mark{background:transparent!important;text-decoration:underline}}
+
+#neighbors{display:flex;gap:14px;margin-top:14px}
+#neighbors button{flex-direction:column;align-items:start;text-align:left;border:1px solid var(--line);padding:15px;width:48%;color:#e4e5e8;overflow-wrap:anywhere}
+#neighbors button:last-child{margin-left:auto;align-items:end;text-align:right}
+.recalling #neighbors,.focus #neighbors{display:none}
+@media print{#neighbors{display:none}}
+/* Softer reading contrast, independent of screen settings. */
+@media screen{
+ html{color:#d7d8db}
+ article{color:#b9bcc0}
+ article h2,article h3,article b,article strong{color:#d4d6da}
+ article blockquote{color:#aeb3bc}
+ mark{color:#e6d5a2;background:#493c20}
+ #title,#brand{color:#dadbdd}
+ #cover canvas{filter:brightness(.88)}
+}
+#move{margin-right:auto;flex-wrap:wrap;gap:6px}
+.crumb button{padding:8px}
+#drawer{width:min(444px,100%)}
+#tabs{justify-content:space-between;gap:1px;margin-bottom:12px}
+#tabs button{font-size:13px;padding:8px 9px}
+.folderTools{justify-content:space-between;padding:8px 1px;border-block:1px solid var(--line)}
+.folderTools:has(#location[hidden]){display:none}
+#location{line-height:1.4;overflow-wrap:anywhere}
+#newFolder{flex:none}
+.treeRow{display:flex;align-items:center;padding-left:calc(16px * var(--depth,0));border-radius:8px;min-height:42px}
+.treeRow>button{flex:none;padding:9px 6px;color:#91979f}
+.treeRow>button:first-child{flex:1;min-width:0;justify-content:start;text-align:left;color:#c8cbd1;font-size:15px;font-weight:450;gap:9px}
+.treeRow>button:first-child span{overflow-wrap:anywhere}
+.treeRow i{display:flex;transition:transform .18s}
+.treeRow i.opened{transform:rotate(90deg)}
+.treeRow i svg{width:13px;height:13px}
+.treeRow:not(.leaf)>button:first-child>svg{fill:#b2c6dc;stroke:#b2c6dc;width:19px}
+.treeRow:not(.leaf):nth-child(3n)>button:first-child>svg{fill:#b6d6c5;stroke:#b6d6c5}
+.treeRow:not(.leaf):nth-child(3n+1)>button:first-child>svg{fill:#d9ba92;stroke:#d9ba92}
+.treeRow small{margin-left:auto;color:#8d949b;font-size:12px;padding-right:5px}
+.treeRow.leaf>button:first-child{color:#adb1b7;padding-left:14px;font-size:14px}
+.treeRow.leaf svg:last-child{color:#d8b880;fill:#d8b880;width:14px}
+.treeRow.current,.treeRow.chosen{background:#ffffff09}
+.treeRow.target{background:#344659}
+.treeRow.top{justify-content:space-between;border-bottom:1px solid var(--line);border-radius:0;padding:0 5px 7px;margin-bottom:6px}
+.treeRow.top button:first-child{font:12px Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:#9298a1}
+.treeRow>button:not(:first-child) svg{width:16px}
+.treeRow>button[title^="Edit"] svg,.treeRow>button[title^="Move"] svg{stroke-width:3}
+button:disabled{opacity:.35;cursor:default}
+#bad{color:#dbad8b;font-size:14px}
+.arrange button{background:#ffffff07;flex:1}
+.formEnd{justify-content:end}
+#inside .jump.h3{font-size:14px;padding-left:24px;color:#a9aeb7}
+#inside .jump.h2{font-weight:600}
+.studying main,.studying header,.studying #dock{display:none}
+#readingPage{width:min(704px,88%);margin:clamp(45px,12vh,130px) auto 160px}
+#readingPage article{margin-top:28px;font-size:19px;line-height:1.83}
+#readingPage article:before{display:none}
+#readerBar{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);display:flex;align-items:center;z-index:3;background:#191a1b;border-radius:15px;border:1px solid var(--line);padding:5px 8px;gap:5px}
+#previousChunk svg{transform:rotate(180deg)}
+#position{font-variant-numeric:tabular-nums;white-space:nowrap}
+#closeReader{border-left:1px solid var(--line)}
+@media(max-width:500px){
+ #tabs button{font-size:12px;padding:8px 5px}
+ #drawer{padding:15px}
+ .treeRow{padding-left:calc(var(--depth,0)*11px)}
+ .treeRow>button:first-child{font-size:14px;gap:7px}
+ #readingPage article{font-size:17px}
+ .crumb{gap:1px}.crumb button{padding:6px}
+}
+@media print{#readerBar,.crumb button:not(#move){display:none!important}}
+</style></head>
+<body>
+<header><button id="brand" title="Open library"><svg viewBox="0 0 40 36"><path fill="currentColor" stroke="none" d="M1 32 18 2h5L7 32zm10 0 14-25 3 5-11 20zm10 0 9-16 9 16h-6l-3-6-3 6z"/></svg>Apotheosis <span>Notes</span></button>
+<nav><span id="status" role="status">Opening…</span><button id="library" data-icon="folder">Library</button><button id="new" data-icon="plus" title="New note"></button><button id="focus" data-icon="focus" title="Focus mode"></button><button id="more" data-icon="more" title="Note options"></button></nav></header>
+<main hidden>
+<div class="crumb"><button id="move" title="Change subject and notebook"></button><button id="outline" data-icon="list" title="Chapter outline"></button><button id="study" data-icon="book" title="Read section by section"></button><button id="star" data-icon="star" title="Favorite"></button></div>
+<textarea rows="1" id="title" aria-label="Note title" placeholder="Untitled" maxlength="240"></textarea>
+<div id="cover"><canvas aria-hidden="true"></canvas><button id="changeCover" data-icon="photo" title="Edit cover">Cover</button></div>
+<article id="editor" contenteditable="true" spellcheck="true" role="textbox" aria-label="Note body" aria-multiline="true" data-placeholder="Start writing, or type / for formatting"></article>
+<div class="stats"><span id="words"></span><button id="review" data-icon="pen"></button></div>
+<div id="neighbors"></div></main>
+<div id="dock" role="toolbar" aria-label="Formatting"></div>
+<div id="reader" hidden><div id="readingPage"></div><div id="readerBar"><button id="previousChunk" title="Previous section" data-icon="next"></button><button id="position"></button><button id="nextChunk" title="Next section" data-icon="next"></button><button id="closeReader" title="Return to editor" data-icon="x"></button></div></div><div id="recall"><small id="recallCount"></small><button id="revealAll">Reveal all</button><button class="primary" id="exitRecall">Done</button></div><div id="panel" class="popup" hidden></div>
+<dialog id="drawer"><div class="row"><h2>Library</h2><button data-icon="x" title="Close" data-close></button></div>
+<div class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Search all notes" aria-label="Search all notes"></div>
+<div class="row" id="tabs"><button data-tab="Folders">Folders</button><button data-tab="All">All</button><button data-tab="Favorites">Favorites</button><button data-tab="Highlights">Highlights</button><button data-tab="Trash">Trash</button></div>
+<div class="row folderTools"><small id="location"></small><button id="newFolder" data-icon="plus">Folder</button></div><div id="entries"></div>
+<div class="row base"><button id="addNote" class="primary" data-icon="plus">New note</button><button id="importBtn" data-icon="import">Import</button><button id="backup" data-icon="download">Backup</button></div></dialog>
+<dialog id="modal"><div class="row"><h2 id="heading"></h2><button data-close data-icon="x" title="Close"></button></div><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="picture" hidden type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+<input id="file" hidden type="file" multiple accept=".md,.txt,.html,.htm,.json">
+<script>const samples=[
+  {
+    "id": "tut-0",
+    "title": "Discovering Tut",
+    "html": "<p><i>The Saga Continues</i> · A. R. Williams</p><h2>The central idea</h2><p>The chapter follows a shift from <mark>treasure hunting to scientific investigation</mark>. Howard Carter wanted to free the mummy from its coffin. Decades later, researchers could look inside Tut’s body without cutting it open.</p><blockquote>The CT scan produced <b>1,700 images</b>. It did not establish how Tut died.</blockquote><h2>Story spine</h2><ol><li><b>5 Jan 2005, 6 p.m.</b> — Tut's mummy enters a CT scanner outside his tomb.</li><li><b>1922</b> — Howard Carter finds the tomb after years of futile searching.</li><li>Thieves had ransacked it, yet it stays the richest royal collection ever found.</li><li><b>Three nested coffins</b>; faded garlands prove burial in March or April.</li><li><b>Ritual resins cement Tut to his solid gold coffin</b>; sun at 149°F fails.</li><li><b>Carter chisels the mummy free</b>; head removed, nearly every major joint severed.</li><li><b>1968 X-ray</b> — breast-bone and front ribs missing under the chest resin.</li><li>Akhenaten promotes Aten, moves capital to Akhetaten, attacks Amun.</li><li><b>Tutankhamun</b> = living image of Amun; old ways restored; reign about nine years.</li><li><b>Late 2003</b> — Mummy Project records almost 600 mummies; Tut scanned first.</li><li><b>Scan makes 1,700 images</b>; machine quits, fans fix it; Tut back in under three hours.</li><li>Orion, soul of Osiris, watches over the tomb in cold, still winter air.</li></ol><h2>Numbers to remember</h2><p>1922 tomb → 1968 X-ray → late 2003 project → 5 Jan 2005 scan · 26 feet deep · 149°F sun · 1,700 images · 0.62 mm slices · almost 600 mummies · about nine years reign · more than 3,300 years dead.</p>",
+    "subject": "English",
+    "book": "Discovering Tut",
+    "cover": "Egypt",
+    "source": "Discovering-Tut-EXAM-READY-sample.pdf",
+    "favorite": true
+  },
+  {
+    "id": "tut-1",
+    "title": "Exam map & common traps",
+    "html": "<h2>From the sample exam map</h2><p>Priority labels and marks come from the supplied study guide. Check the pattern for your own exam.</p><ul><li><b>Extract or short response · 4–6 marks</b> — meaning, inference and details from the passage.</li><li><b>Short answer · 3 marks</b> — reasons from Q1 and Q2 (i)–(iv). Aim for 40 words.</li><li><b>Long answer · 5–6 marks</b> — archaeology, Carter vs CT, or the mystery. Aim for 100 words.</li><li><b>Talking About the Text</b> — support a position with evidence.</li></ul><h2>Three traps</h2><ul><li>NCERT gives no exact age, no death year, no cause of death. Write only: died in his late teens, reigned about nine years.</li><li>The CT scan shows images; it does not prove murder or any cause. Do not invent a result.</li><li>Amenhotep III is Tut's father or grandfather — the chapter is not sure. Keep the word or in your answer.</li></ul><p>Only ten minutes left? Read the story spine and Last-night revision.</p>",
+    "subject": "English",
+    "book": "Discovering Tut",
+    "cover": "",
+    "source": "Discovering-Tut-EXAM-READY-sample.pdf",
+    "favorite": false
+  },
+  {
+    "id": "tut-2",
+    "title": "Scene notes",
+    "html": "<h2>1 · The night of the scan</h2><ul><li>On 5 January 2005 at 6 p.m., Tut glides head first into a CT scanner outside his tomb in the Valley of the Kings.</li><li>He leaves the tomb for the first time in almost 80 years, amid speculation; murder is the most extreme guess for his early death.</li><li>All afternoon tourists descend 26 feet into the cramped, rock-cut tomb to see painted murals and Tut's gilded face.</li><li>Some wonder with a shiver whether the pharaoh's curse — misfortune for disturbers — could really be true.</li></ul><blockquote><b>Note</b> · ghostly dust devils, dark-bellied clouds, casket grey = gloomy mood. Extract questions love these pairs.</blockquote><h2>2 · Carter finds the tomb, 1922</h2><ul><li>Zahi Hawass calls the mummy's condition very bad and blames Howard Carter, who found the tomb in 1922.</li><li>Thieves had ransacked the tomb in antiquity, yet the contents stay surprisingly complete — the richest royal collection ever found.</li><li>Gold artefacts were meant to guarantee resurrection — rising again after death.</li><li>Everyday things also go with Tut: board games, a bronze razor, linen undergarments, cases of food and wine for the afterlife.</li></ul><blockquote><b>Note</b> · Exam link: gold + everyday things together prove belief in the afterlife — NCERT Q1 (iv).</blockquote><h2>3 · Three coffins and the hardened resin</h2><ul><li>Carter records the treasures for months, then opens three nested coffins, one inside the other.</li><li>Faded garlands of willow, olive, wild celery, lotus and cornflowers show burial in March or April.</li><li>The ritual resins have hardened and cemented Tut to the bottom of his solid gold coffin.</li><li>Hours in blazing sun at 149°F fail; with scientific detachment Carter reports the material must be chiselled away.</li></ul><blockquote><b>Note</b> · scientific detachment = calm, objective tone. Carter reports damage like a lab result, with no emotion.</blockquote><h2>4 · Gold for the great beyond</h2><ul><li>Royals are fabulously wealthy and hope to take riches into the great beyond.</li><li>Tut wears collars, inlaid necklaces, bracelets, rings, amulets, a ceremonial apron and sandals — even finger and toe sheaths are pure gold.</li><li>To remove the adornments, Carter's men take off the head and sever nearly every major joint.</li><li>Remains are reassembled on sand in a wooden box; padding hides the damage.</li><li>In Carter's defence, thieves would have circumvented the guards and ripped the mummy apart for gold.</li></ul><blockquote><b>Note</b> · Exam link: this scene answers Q1 (ii) resentment and Q1 (iii) chiselling. Write both sides: damage + defence.</blockquote><h2><b>5 · Archaeology changes</b> · treasure to technology</h2><ul><li>Archaeology now focuses less on treasure, more on details of life and death, using medical technology.</li><li>In 1968 an anatomy professor X-rays the mummy: breast-bone and front ribs are missing beneath the chest resin.</li><li>Computed tomography joins hundreds of X-rays in cross section, like slices of bread, into a three-dimensional virtual body.</li><li><b>Two questions still linger</b> · how did Tut die, and how old was he?</li></ul><blockquote><b>Note</b> · Memory line: 22 found it → 68 saw missing ribs → 05 scanned it. This is NCERT Q2 (iii) in order.</blockquote><h2>6 · The last of a powerful family</h2><ul><li>Tut is the last of his family's line; his funeral is a dynasty's death rattle.</li><li>Amenhotep III, father or grandfather, rules almost four decades in the eighteenth dynasty's golden age.</li><li>His son Amenhotep IV promotes the Aten, the sun disk, and renames himself Akhenaten — servant of the Aten.</li><li>He moves the capital from Thebes to Akhetaten (now Amarna), smashes Amun's images and closes his temples.</li><li>Ray Johnson calls it a horrific time and says Akhenaten had gone a little wacky.</li></ul><blockquote><b>Note</b> · Exam link: Akhenaten's deeds + the word wacky = NCERT Q2 (i). Learn four deeds plus the quote.</blockquote><h2>7 · The boy king restores the old ways</h2><ul><li>After Akhenaten, Smenkhkare appears briefly, then exits with hardly a trace.</li><li>Very young Tutankhaten takes the throne — the boy king known as King Tut.</li><li>He changes his name to Tutankhamun, living image of Amun, and restores the old ways of worship.</li><li>He reigns about nine years and dies unexpectedly in his late teens, ending the family line.</li></ul><blockquote><b>Note</b> · Name change Aten → Amun is itself the answer to Q1 (v).</blockquote><h2>8 · One mummy among many</h2><ul><li>Tut is really one mummy among many; nobody knows how many Egypt holds.</li><li>The Egyptian Mummy Project begins in late 2003 and records almost 600 mummies, still counting.</li><li>A portable CT machine, donated by the National Geographic Society and Siemens, will scan them where they lie.</li><li>Tut is among the first scanned — in death, as in life, he moves regally ahead of his countrymen.</li></ul><blockquote><b>Note</b> · Exam link: first as king, first scanned = one-line answer to Q2 (iv).</blockquote><h2>9 · Scan night and the results</h2><ul><li>The scan runs head to toe, making 1,700 digital X-ray images; the head is sliced at 0.62 millimetres.</li><li>Experts in radiology, forensics and anatomy probe secrets guarded for centuries by winged goddesses on a gilded shrine.</li><li>After twenty minutes the million-dollar scanner quits — sand in a cooler fan; a guard jokes nervously about the curse.</li><li>Substitute fans work, no data is lost, and in less than three hours Tut rests in peace again.</li><li>Images show neck vertebrae, a hand, rib-cage views and a skull transection — precise enough for forensic reconstruction.</li><li>Hawass, relieved, admits he had not slept a second the night before; outside, Orion, soul of Osiris, stands over the tomb.</li></ul><blockquote><b>Note</b> · Trap again: images are shown, cause of death is not stated. Peaceful ending = respect for the dead.</blockquote>",
+    "subject": "English",
+    "book": "Discovering Tut",
+    "cover": "",
+    "source": "Discovering-Tut-EXAM-READY-sample.pdf",
+    "favorite": false
+  },
+  {
+    "id": "tut-3",
+    "title": "Character profiles",
+    "html": "<p>Zahi Hawass is the anxious guardian. Ray Johnson calls Akhenaten wacky. Smenkhkare appears only briefly.</p><h2>Tutankhamun</h2><p><b>Boy king, last heir</b> — Throne very young; funeral is a dynasty's death rattle.</p><p><b>Restorer</b> — Renames himself living image of Amun; brings back the old ways.</p><p><b>Short reign</b> — About nine years; dies unexpectedly in his late teens.</p><p><b>Enduring mystery</b> — Missing ribs, unknown age and death keep science probing.</p><h2>Howard Carter</h2><p><b>Patient searcher</b> — Finds the tomb in 1922 after years of futile searching.</p><p><b>Careful recorder</b> — Months recording treasures before opening the coffins.</p><p><b>Rough handler</b> — Chisels resins; head removed, joints severed for gold.</p><p><b>Defended, yet resented</b> — Thieves would have ripped the mummy apart; still blamed today.</p><h2>Akhenaten</h2><p><b>Religious revolutionary</b> — Promotes the Aten, the sun disk, over the old gods.</p><p><b>Self-renamed</b> — Amenhotep IV becomes Akhenaten, servant of the Aten.</p><p><b>Capital-mover</b> — Thebes to Akhetaten; smashes Amun's images, closes temples.</p><p><b>Called wacky</b> — Ray Johnson's word for a strange, horrific time.</p><h2>Theme in one line</h2><p>Archaeology moves from treasure-hunting to science-based understanding of how people lived and died — yet the dead still deserve respect.</p><h2>Value points</h2><ul><li><b>Curiosity with evidence</b> · X-ray and CT replace guesswork about Tut's death.</li><li><b>Respect for the dead</b> · scanning studies without disturbing, unlike Carter's chisel.</li><li><b>Belief in afterlife</b> · gold, food, games and razor buried for the great beyond.</li><li><b>Power and change</b> · Aten to Amun shows religion and kingship changing together.</li></ul>",
+    "subject": "English",
+    "book": "Discovering Tut",
+    "cover": "",
+    "source": "Discovering-Tut-EXAM-READY-sample.pdf",
+    "favorite": false
+  },
+  {
+    "id": "tut-4",
+    "title": "Answer bank · Q1",
+    "html": "<p>Start with the keywords, then use two details from the text.</p><h2>Q1 (i) Why has Tut's body been subjected to repeated scrutiny? HIGH</h2><blockquote><b>Keyword spine</b> · <mark> last of his line · late teens · unknown age and death · murder guessed</mark></blockquote><p><b>40-word frame (44 words):</b> Tut was the last of his family line and died unexpectedly in his late teens. His exact age and cause of death stayed unknown, and even murder was guessed. So science kept probing the mummy, from the 1968 X-ray to the 2005 CT scan.</p><h2>Q1 (ii) Why was Carter's investigation resented? HIGH</h2><blockquote><b>Keyword spine</b> · <mark> head removed · joints severed · gold · very bad condition</mark></blockquote><p><b>40-word frame (41 words):</b> Carter's men removed the mummy's head and severed nearly every major joint to take off the gold adornments. The remains were boxed on sand to hide the damage. That rough handling left Tut in very bad condition, so Carter is resented.</p><h2>Q1 (iii) Why did Carter chisel the resins? HIGH</h2><blockquote><b>Keyword spine</b> · <mark> cemented to gold coffin · 149°F sun failed · thieves threatened worse</mark></blockquote><p><b>40-word frame (38 words):</b> The ritual resins had hardened and cemented Tut to the bottom of his solid gold coffin. Hours in blazing sunshine at 149 degrees Fahrenheit failed to loosen him. Carter chiselled the material away, fearing thieves would do worse.</p><h2>Q1 (iv) Why were gilded treasures buried with Tut? HIGH</h2><blockquote><b>Keyword spine</b> · <mark> fabulously wealthy · afterlife · eternal brilliance · resurrection</mark></blockquote><p><b>40-word frame (36 words):</b> The royals were fabulously wealthy and hoped to carry their riches into the afterlife. Gold's eternal brilliance was meant to guarantee resurrection. So Tut was buried with glittering goods, and everyday things like food and games.</p><h2>Q1 (v) Why did Tut change his name? HIGH</h2><blockquote><b>Keyword spine</b> · <mark> Tutankhaten → Tutankhamun · living image of Amun · old ways restored</mark></blockquote><p><b>40-word frame (36 words):</b> Tutankhaten changed his name to Tutankhamun, meaning living image of Amun. The new name announced the restoration of the old ways of worship, undoing Akhenaten's religious revolution in which Amun had been attacked and temples closed.</p>",
+    "subject": "English",
+    "book": "Discovering Tut",
+    "cover": "",
+    "source": "Discovering-Tut-EXAM-READY-sample.pdf",
+    "favorite": false
+  },
+  {
+    "id": "tut-5",
+    "title": "Answer bank · Q2 & long answers",
+    "html": "<h2>Q2 (i) Why did Ray Johnson call Akhenaten wacky? HIGH</h2><blockquote><b>Keyword spine</b> · <mark> Aten worship · renamed · capital moved · Amun attacked</mark></blockquote><p><b>40-word frame (38 words):</b> Akhenaten promoted worship of the Aten, the sun disk, renamed himself servant of the Aten, and moved the capital from Thebes to Akhetaten. He smashed Amun's images and closed his temples. Ray Johnson called such shocking deeds wacky.</p><h2>Q2 (ii) What did the CT scan reveal? HIGH</h2><blockquote><b>Keyword spine</b> · <mark> 1,700 images · 0.62 mm slices · vertebrae, hand, rib cage · forensic reconstruction</mark></blockquote><p><b>40-word frame (42 words):</b> The head-to-toe scan created 1,700 digital X-ray images, with the head in 0.62 millimetre slices. Neck vertebrae, a hand, rib-cage views and a skull transection appeared clearly on screen, precise enough for specialists to attempt an accurate forensic reconstruction of the king.</p><h2>Q2 (iii) How has forensic technology advanced? HIGH</h2><blockquote><b>Keyword spine</b> · <mark> 1968 X-ray missing ribs → CT virtual body → portable scanner</mark></blockquote><p><b>40-word frame (36 words):</b> In 1968 an X-ray revealed Tut's breast-bone and front ribs missing. Computed tomography then joined hundreds of X-ray slices into a three-dimensional virtual body. A portable CT machine now lets mummies be scanned where they lie.</p><p><b>100-word frame (96 words):</b> Forensic technology advanced step by step in the chapter. In 1968, more than forty years after Carter, an anatomy professor X-rayed Tut's mummy and found the breast-bone and front ribs missing beneath the chest resin, deepening the mystery. Computed tomography went further: hundreds of X-rays in cross section, like slices of bread, were joined into a three-dimensional virtual body that could be spun and tilted on screen. The Egyptian Mummy Project then used a portable CT machine, donated by the National Geographic Society and Siemens, so mummies could be scanned where they lay, without Carter-style disturbance.</p><h2>Q2 (iv) Why does Tut move regally ahead of his countrymen? MED</h2><blockquote><b>Keyword spine</b> · <mark> first as king · first scanned · almost 600 mummies</mark></blockquote><p><b>40-word frame (39 words):</b> In life Tut moved ahead of his countrymen as their king. In death he was one of the first mummies scanned by the Egyptian Mummy Project, ahead of almost 600 recorded mummies. So, regally, he still leads his people.</p><h2><b>Long answer</b> · How has archaeology changed since Carter? MED</h2><blockquote><b>Keyword spine</b> · <mark> treasure → life and death · chisel → CT · respect</mark></blockquote><p><b>100-word frame (96 words):</b> Archaeology has changed from treasure-hunting to science. Carter, who found Tut's tomb in 1922, recorded the gold for months, but to free the mummy he chiselled hardened resins, removed the head and severed nearly every major joint. Modern archaeology focuses less on treasure and more on the details of life and the mysteries of death. The 1968 X-ray found missing ribs without opening the body, and the 2005 CT scan built a virtual body from 1,700 images. Technology now studies the dead without disturbing them, so knowledge grows while respect for the dead is also protected.</p><h2>Talking About the Text — debate questions LOW</h2><p>State your side first, then two text proofs. One line each is enough: scientific probing is necessary because age and death stayed unknown; evidence is precise but not conclusive in the chapter; funerary traditions deserve respect because Carter's damage still shows; the past completes our knowledge of Egyptian life.</p>",
+    "subject": "English",
+    "book": "Discovering Tut",
+    "cover": "",
+    "source": "Discovering-Tut-EXAM-READY-sample.pdf",
+    "favorite": false
+  },
+  {
+    "id": "tut-6",
+    "title": "Extract practice",
+    "html": "<h2>Extract A</h2><blockquote>“Computed tomography joined hundreds of X-rays in cross section, like slices of bread, to build a three-dimensional virtual body on screen. Two big questions still lingered: how did Tut die, and how old was he when he died?”</blockquote><ul><li>1. ‘Slices of bread’ suggests the scan images are: (a) flat layers (b) edible (c) round (d) old.</li><li>2. The two lingering questions are about Tut's ______ and ______.</li><li><b>3. ‘Virtual body’ means</b> · (a) real body (b) computer-built image (c) ghost (d) statue.</li><li>4. Which earlier test deepened the mystery, and in which year?</li></ul><h2>Extract B</h2><blockquote>“He soon changed his name to Tutankhamun, meaning living image of Amun, and oversaw a restoration of the old ways. He reigned for about nine years and then died unexpectedly in his late teens, ending his family line for ever.”</blockquote><ul><li>1. ‘Living image of Amun’ is the meaning of: (a) Tutankhaten (b) Akhenaten (c) Tutankhamun (d) Smenkhkare.</li><li>2. ‘Restoration of the old ways’ undid whose revolution?</li><li>3. Tut reigned for about ______ years and died in his ______.</li><li>4. ‘Ending his family line’ means he was the ______ of his dynasty.</li></ul><blockquote><b>Key</b> · A1 (a) · A2 death, age · A3 (b) · A4 X-ray, 1968 · B1 (c) · B2 Akhenaten's · B3 nine, late teens · B4 last heir.</blockquote>",
+    "subject": "English",
+    "book": "Discovering Tut",
+    "cover": "",
+    "source": "Discovering-Tut-EXAM-READY-sample.pdf",
+    "favorite": false
+  },
+  {
+    "id": "tut-7",
+    "title": "Word bank",
+    "html": "<p><b>futile</b> — useless, without result<br><i>Carter's years of searching</i></p><p><b>ransacked</b> — robbed in a hurry<br><i>thieves in the tomb</i></p><p><b>resurrection</b> — rising again after death<br><i>gold's eternal brilliance</i></p><p><b>scientific detachment</b> — calm, objective tone<br><i>Carter reports chiselling</i></p><p><b>circumvented</b> — got round, outwitted<br><i>thieves and the guards</i></p><p><b>forensic reconstruction</b> — rebuilding appearance or death from evidence<br><i>CT images</i></p><p><b>eerie</b> — strange and unsettling<br><i>detail in the scanned head</i></p><p><b>regally</b> — like a king<br><i>first scanned, ahead of countrymen</i></p>",
+    "subject": "English",
+    "book": "Discovering Tut",
+    "cover": "",
+    "source": "Discovering-Tut-EXAM-READY-sample.pdf",
+    "favorite": false
+  },
+  {
+    "id": "tut-8",
+    "title": "Last-night revision",
+    "html": "<blockquote><b>Spine</b> · <mark> 1922 Carter finds tomb → resins cemented, 149°F fails, chiselled → head and joints severed for gold → 1968 X-ray, ribs missing → Akhenaten Aten, wacky → Tutankhamun, living image of Amun, nine years, late teens → almost 600 mummies → 5 Jan 2005 CT, 1,700 images, 0.62 mm → Orion, soul of Osiris.</mark></blockquote><h2>Keyword sets by question</h2><ul><li><b>Scrutiny</b> · last of line, late teens, unknown death, murder guessed.</li><li><b>Carter resented</b> · head removed, joints severed, very bad condition.</li><li><b>Chiselled</b> · cemented to gold coffin, sun failed, thieves worse.</li><li><b>Gilded treasures</b> · fabulously wealthy, afterlife, eternal brilliance, resurrection.</li><li><b>Name change</b> · Tutankhaten to Tutankhamun, living image of Amun, old ways.</li><li><b>Wacky</b> · Aten, renamed, Akhetaten, Amun attacked.</li><li><b>Scan revealed</b> · 1,700 images, 0.62 mm, vertebrae, forensic reconstruction.</li><li><b>Forensic advance</b> · 1968 X-ray, CT virtual body, portable scanner.</li><li><b>Regally ahead</b> · first as king, first scanned.</li></ul><h2>Theme</h2><p>From treasure-hunting to science-based understanding, with respect for the dead.</p><h2>Traps — read once more</h2><ul><li>No exact age, death year or cause in NCERT. Late teens, nine years — stop there.</li><li>CT shows images, not a cause of death. Murder is only a guess.</li><li><b>Amenhotep III</b> · father or grandfather. Keep the or.</li><li>Burial month March or April comes from faded garlands, not a date stone.</li></ul><blockquote><b>Self-test (30 seconds)</b> · cover the page. Say the numbers ladder aloud: 1922, 1968, late 2003, 5 Jan 2005, 26 feet, 149°F, 1,700, 0.62 mm, 600, nine years. If one is missing, re-read page 2 only.</blockquote>",
+    "subject": "English",
+    "book": "Discovering Tut",
+    "cover": "",
+    "source": "Discovering-Tut-EXAM-READY-sample.pdf",
+    "favorite": false
+  }
+]
+</script><script>// Original procedural notebook covers, drawn at pixel resolution.
+function landscape(mode){
+ const el=document.querySelector('canvas'),ctx=el.getContext('2d'),w=el.width=960,h=el.height=212
+ const sea=mode==='Coast',dusk=mode==='Dusk'
+ let seed=sea?67:101
+ const random=()=> (seed=seed*16807%2147483647)/2147483647
+ const lut=Array.from({length:4096},random)
+ function smooth(x){const i=Math.floor(x),t=x-i;return lut[i&4095]*(1-t)+lut[(i+1)&4095]*t}
+ const terrain=x=>smooth(x)*.52+smooth(x*2.1)*.28+smooth(x*4.3)*.11+smooth(x*9)*.055+smooth(x*22)*.035
+ const img=ctx.createImageData(w,h),p=img.data
+ const ordered=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
+ const sx=dusk?365:633,sy=sea?78:63
+ for(let x=0;x<w;x++){
+  const u=x/w,edge=Math.abs(u-.55)*2
+  let layers=Array.from({length:5},(_,i)=>100+19*i-52*edge+(terrain(u*9+i*83)-.5)*86+Math.sin(10*u+i*2)*16)
+  for(let y=0;y<h;y++){
+   const v=y/h,t=(ordered[(y%4)*4+x%4]+.5)/16
+   const r=Math.hypot(x-sx,y-sy)
+   const cloud=terrain(u*6+v*2)*.25+terrain(v*10-u*4+smooth(x/48)*.3)*.48
+   let a=.06+v*.78+cloud-.3+.45*Math.exp(-r/110)
+   if(r<31)a=1
+   if(!sea||edge>.64)for(let j=0;j<5;j++)if(y>layers[j])a=.47-j*.114+(y-layers[j])*.003
+   if(y>153){
+    const ripple=smooth(x/14+60*y)*.43+smooth(y)*.57
+    a=.17+.18*ripple+.6*Math.exp(-Math.abs(x-sx)/(32+(y-153)*1.2))*ripple-.23*edge
+    if(sea)a+=.09
+   }
+   const shade=Math.max(0,Math.min(1,Math.floor(a*4+t*.73+random()*.27)/4))
+   const k=(y*w+x)*4
+   p[k]=12+shade*(dusk?243:sea?168:208)
+   p[k+1]=16+shade*(dusk?179:sea?222:218)
+   p[k+2]=21+shade*(dusk?125:sea?230:225)
+   p[k+3]=255
+  }
+ }
+ ctx.putImageData(img,0,0)
+ ctx.fillStyle='#0b0e11'
+ for(let x=0;x<w;x++){
+  const edge=Math.abs(x/w-.55)*2
+  let y=230-94*edge**3+terrain(x/80)*44
+  if(sea)y+=40
+  const height=(8+random()**5*83)*edge**2
+  ctx.fillRect(x,y,1,230)
+  if(!sea&&random()<.43){
+   ctx.fillRect(x,y-height,1,height+3)
+   for(let j=2;j<height;j++){let r=j*(.03+random()*.15);ctx.fillRect(Math.round(x-r),Math.floor(y-height+j),Math.round(r*2),1)}
+  }
+ }
+ ctx.strokeStyle='#13181e';ctx.lineWidth=1.6
+ for(const [x,y,s] of [[452,39,9],[473,53,7],[494,46,5],[433,51,5],[516,37,4]]){
+  ctx.beginPath();ctx.moveTo(x-s,y-3);ctx.quadraticCurveTo(x-2,y-3,x,y+1);ctx.quadraticCurveTo(x+3,y-4,x+s,y-4);ctx.stroke()
+ }
+}
+// Subtle Dock magnification adapted from the existing Apotheosis interface.
+function dockMotion(dock){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ dock.onpointermove=e=>{
+  for(const b of dock.querySelectorAll('button')){
+   const r=b.getBoundingClientRect(),distance=Math.min(1,Math.abs(e.clientX-r.left-r.width/2)/64)
+   b.style.setProperty('--lift',Math.cos(distance*Math.PI/2)**2)
+  }
+ }
+ dock.onpointerleave=()=>dock.querySelectorAll('button').forEach(b=>b.style.removeProperty('--lift'))
+}
+function desert(){
+ const canvas=document.querySelector('canvas'),w=canvas.width=960,h=canvas.height=218,ctx=canvas.getContext('2d')
+ let seed=233
+ const rnd=()=> (seed=seed*16807%2147483647)/2147483647
+ const b=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],img=ctx.createImageData(w,h)
+ const colors=[[15,15,16],[42,33,28],[81,57,39],[139,91,51],[202,143,82],[247,195,127],[255,231,182]]
+ for(let x=0;x<w;x++)for(let y=0;y<h;y++){
+  const r=Math.hypot(x-683,y-76),v=y/h
+  let a=.04+v*.82+.32*Math.exp(-r/215)+.028*Math.sin(y/5+x/75)+.024*Math.cos(y/3-x/66)
+  if(r<44)a=1
+  if(y>145+6*Math.sin(x/50)+3*Math.sin(x/15)+rnd()*2)a=.37
+  for(let [px,py,size,tone] of [[810,99,64,.38],[550,75,95,.22],[352,27,148,.08],[166,112,64,.15]]){
+   const dx=(x-px)/(size*1.27),dy=(y-py)/size
+   if(Math.abs(dx)<dy&&dy<1.2)a=tone+(dx>dy*.32?.31:0)+.09*dy+.018*Math.cos(y*1.4)
+  }
+  if(y>159+7*Math.cos(x/70)+6*Math.sin(x/102))a=.41+.045*Math.cos(x/60+y/4)
+  if(y>176+9*Math.sin(x/110)+14*Math.cos(x/60))a=.19
+  if(y>194+8*Math.cos(x/55)-28*Math.pow(Math.abs(x-480)/480,3))a=.013
+  const k=4*(y*w+x),shade=Math.min(6,Math.floor(a*6+(b[x%4+4*(y%4)]+.5)/20+rnd()*.2))
+  img.data.set([...colors[shade],255],k)
+ }
+ ctx.putImageData(img,0,0)
+ ctx.strokeStyle='#181412';ctx.fillStyle='#181412'
+ for(const [x,y,s] of [[53,194,1.2],[84,191,.8],[122,195,.54],[904,183,1.1],[937,182,.77],[850,175,.47]]){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s)
+ ctx.beginPath();ctx.moveTo(-4,0);ctx.quadraticCurveTo(-2,-40,10,-87);ctx.quadraticCurveTo(1,-44,4,0);ctx.fill()
+ for(let j=0;j<16;j++){
+ const a=j*Math.PI/8,len=21+rnd()*26;ctx.beginPath();ctx.moveTo(10,-85)
+ ctx.quadraticCurveTo(10+len*.7*Math.cos(a),-108+len*.7*Math.sin(a),10+len*Math.cos(a),-84+len*.62*Math.sin(a))
+ ctx.quadraticCurveTo(10+len*.7*Math.cos(a),-97+len*.7*Math.sin(a),10,-85);ctx.fill()
+ }
+ ctx.restore()
+ }
+ for(let x of [487,506,514,540,435]){
+ const y=40+rnd()*28;ctx.beginPath();ctx.moveTo(x-6,y-3);ctx.lineTo(x,y);ctx.lineTo(x+6,y-4);ctx.stroke()
+ }
+}
+</script><script>// Folders use stable IDs. Names and display order can change independently.
+let folders=[],chosen='',expanded=new Set(),drag=null
+const folder=id=>folders.find(x=>x.id===id)
+const children=id=>folders.filter(f=>f.parent===id)
+const route=id=>{
+ const chain=[]
+ for(let f=folder(id);f&&!chain.includes(f);f=folder(f.parent))chain.unshift(f)
+ return chain
+}
+const pathOf=id=>route(id).map(f=>f.name)
+const labelOf=id=>pathOf(id).join(' / ')||'Library'
+const key=s=>s.trim().toLowerCase()
+const here=id=>all.filter(n=>!n.trashed&&n.folder===id).sort((a,b)=>a.order-b.order)
+function ensurePath(parts){
+ let parent=''
+ for(const name of parts){
+  let f=children(parent).find(x=>key(x.name)===key(name))
+  if(!f){f={id:uid(),parent,name:name.trim()};folders.push(f)}
+  parent=f.id
+ }
+ return parent
+}
+function assign(n,id,order=here(id).length?Math.max(...here(id).map(x=>x.order||0))+1:0){
+ n.folder=id;n.order=order
+ const a=pathOf(id)
+ n.subject=a[0]||'Library';n.book=a.slice(1).join(' / ')||''
+ return n
+}
+function expandTo(id){
+ chosen=id
+ for(const f of route(id))expanded.add(f.id)
+}
+function chapter(){
+ const [first,...rest]=samples
+ return {...first,id:'chapter-tut',html:first.html+rest.map(s=>'<h2>'+esc(s.title)+'</h2>'+s.html.replaceAll('<h2>','<h3>').replaceAll('</h2>','</h3>')).join('')}
+}
+function seed(legacy=[]){
+ for(const p of [['English','Hornbill','Prose'],['English','Hornbill','Poetry'],['English','Snapshots'],['English','Grammar'],['English','Writing skills'],['Physics'],['Chemistry'],['Mathematics']])ensurePath(p)
+ const book=ensurePath(['English','Hornbill','Prose'])
+ all=[assign(chapter(),book,0)]
+ for(const n of legacy){
+  const orig=samples.find(x=>x.id===n.id)
+  if(orig&&orig.title===n.title&&orig.html===n.html&&orig.favorite===n.favorite&&!n.trashed&&orig.cover===n.cover&&n.subject===orig.subject&&n.book===orig.book)continue
+  const dest=orig?['English','Earlier Tut notes']:[n.subject,n.book].filter(Boolean)
+  all.push(assign({...n},ensurePath(dest)))
+ }
+}
+async function legacyNotes(){
+ if(!indexedDB.databases||!(await indexedDB.databases()).some(x=>x.name==='ApotheosisNotes'))return []
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('ApotheosisNotes')
+  open.onerror=reject
+  open.onsuccess=()=>{
+   const old=open.result
+   if(!old.objectStoreNames.contains('notes')){old.close();resolve([]);return}
+   const req=old.transaction('notes').objectStore('notes').getAll()
+   req.onsuccess=()=>{old.close();resolve(req.result)};req.onerror=reject
+  }
+ })
+}
+function refresh(...changed){
+ persist(...changed);trail();if(D.open)entries()
+}
+function options(current,exclude){
+ const result=['<option value="">Library (top level)</option>']
+ function walk(id){for(const f of children(id)){
+  if(f===exclude)continue
+  result.push('<option value="'+f.id+'" '+(f.id===current?'selected':'')+'>'+esc(labelOf(f.id))+'</option>');walk(f.id)
+ }}
+ walk('');return result.join('')
+}
+function controls(item,siblings){
+ const i=siblings.indexOf(item)
+ return '<div class="row arrange"><button type="button" id="earlier" '+(i<=0?'disabled':'')+'>Move up</button><button type="button" id="later" '+(i===siblings.length-1?'disabled':'')+'>Move down</button></div>'
+}
+function shifts(item,siblings,isFolder){
+ for(const [id,d] of [['#earlier',-1],['#later',1]])$(id).onclick=()=>{
+  const i=siblings.indexOf(item),other=siblings[i+d]
+  if(!other)return
+  const list=isFolder?folders:siblings,a=list.indexOf(item),b=list.indexOf(other)
+  ;[list[a],list[b]]=[list[b],list[a]]
+  if(!isFolder)list.forEach((n,j)=>n.order=j)
+  M.close();refresh(...(isFolder?[]:list))
+ }
+}
+function changeFolder(f,name,parent){
+ if(!name.trim()||children(parent).some(x=>x!==f&&key(x.name)===key(name)))return false
+ if(f&&route(parent).includes(f))return false
+ const changed=[]
+ if(f){
+  f.name=name.trim();f.parent=parent
+  for(const n of all)if(route(n.folder).includes(f)){assign(n,n.folder,n.order);changed.push(n)}
+ }else f=folder(ensurePath([...pathOf(parent),name.trim()]))
+ expandTo(f.id);refresh(...changed);return true
+}
+function manage(f=null,parent=chosen){
+ const sib=f?children(f.parent):[]
+ const empty=f&&!children(f.id).length&&!all.some(n=>n.folder===f.id)
+ modal(f?'Edit folder':'New folder','<form><label>Folder name<input id="folderName" required maxlength="100" placeholder="e.g. Grammar" value="'+esc(f?.name||'')+'"></label><label>Inside<select id="destination">'+options(f?f.parent:parent,f)+'</select></label>'+(f?controls(f,sib):'')+'<p role="alert" id="bad"></p><div class="row formEnd">'+(empty?'<button type="button" id="removeFolder">Remove empty folder</button>':'')+'<button class="primary">'+(f?'Save':'Create folder')+'</button></div></form>')
+ if(f)shifts(f,sib,true)
+ if(empty)$('#removeFolder').onclick=()=>{folders.splice(folders.indexOf(f),1);chosen=f.parent;M.close();refresh()}
+ inside.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  if(changeFolder(f,$('#folderName').value,$('#destination').value)){M.close();tab='Folders';$('#query').value='';entries()}
+  else $('#bad').textContent='Choose a unique name and a parent outside this folder.'
+ }
+ $('#folderName').select()
+}
+function organize(n=note){
+ flush()
+ const sib=here(n.folder)
+ modal('Move note','<form><label>'+esc(nameOf(n))+'<select id="destination">'+options(n.folder)+'</select></label>'+controls(n,sib)+'<div class="row formEnd"><button type="button" id="newDest">New folder</button><button class="primary">Move here</button></div></form>')
+ shifts(n,sib,false)
+ $('#newDest').onclick=()=>{
+  const dest=$('#destination').value
+  $('#newDest').hidden=true
+  const l=document.createElement('label');l.innerHTML='New subfolder<input id="subName" maxlength="100" required>';$('#destination').parentElement.after(l);$('#subName').focus()
+ }
+ inside.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  let id=$('#destination').value
+  const sub=$('#subName')?.value.trim()
+  if(sub)id=ensurePath([...pathOf(id),sub])
+  if(n.folder!==id)assign(n,id)
+  expandTo(id);M.close();refresh(n)
+ }
+}
+function library(){
+ stopRecall();flush();P.hidden=true;tab='Folders';$('#query').value=''
+ expandTo(note.folder);entries();D.showModal();$('#query').focus()
+}
+function tree(box){
+ function action(title,k,handler){
+  const b=document.createElement('button')
+  b.type='button';b.title=title;b.setAttribute('aria-label',title);b.innerHTML=icon(k);b.onclick=handler
+  return b
+ }
+ function drop(row,id){
+  row.ondragover=e=>{if(drag){e.preventDefault();row.classList.add('target')}}
+  row.ondragleave=()=>row.classList.remove('target')
+  row.ondrop=e=>{
+   e.preventDefault();row.classList.remove('target')
+   if(!drag)return
+   if(drag.parent!==undefined){
+    if(!changeFolder(drag,drag.name,id))toastInDrawer('Cannot move a folder into itself or a duplicate.')
+   }else{assign(drag,id);expandTo(id);refresh(drag)}
+   drag=null
+  }
+ }
+ function draggable(row,item){
+  row.draggable=true
+  row.ondragstart=e=>{drag=item;e.dataTransfer.setData('text/plain',item.id);e.dataTransfer.effectAllowed='move'}
+  row.ondragend=()=>{drag=null;box.querySelectorAll('.target').forEach(x=>x.classList.remove('target'))}
+ }
+ function branch(id,depth){
+  for(const f of children(id)){
+   const open=expanded.has(f.id),row=document.createElement('div')
+   row.className='treeRow'+(chosen===f.id?' chosen':'')
+   row.style.setProperty('--depth',Math.min(depth,6))
+   const b=action(f.name,'folder',()=>{
+    chosen=f.id;if(open)expanded.delete(f.id);else expanded.add(f.id);entries()
+   })
+   b.innerHTML='<i class="'+(open?'opened':'')+'">'+icon('next')+'</i>'+icon('folder')+'<span>'+esc(f.name)+'</span><small>'+all.filter(n=>!n.trashed&&route(n.folder).includes(f)).length+'</small>'
+   row.append(b,action('Add inside '+f.name,'plus',()=>insideMenu(f)),action('Edit '+f.name,'more',()=>manage(f)))
+   draggable(row,f);drop(row,f.id);box.append(row)
+   if(open)branch(f.id,depth+1)
+  }
+  for(const n of here(id)){
+   const row=document.createElement('div')
+   row.className='treeRow leaf'+(n===note?' current':'');row.style.setProperty('--depth',Math.min(depth,6))
+   const b=action(nameOf(n),'list',()=>show(n));b.innerHTML+= '<span>'+esc(nameOf(n))+'</span>'+(n.favorite?icon('star'):'')
+   row.append(b,action('Move '+nameOf(n),'more',()=>organize(n)));draggable(row,n);box.append(row)
+  }
+ }
+ function insideMenu(f){
+  modal('Add to '+f.name,'<button id="nested" class="jump">New subfolder</button><button id="nestedNote" class="jump">New note</button>')
+  $('#nested').onclick=()=>{M.close();manage(null,f.id)}
+  $('#nestedNote').onclick=()=>make({folder:f.id})
+ }
+ const top=document.createElement('div');top.className='treeRow top'
+ const home=action('Library root','folder',()=>{chosen='';entries()})
+ home.innerHTML='Library root';top.append(home,action('Create top-level folder','plus',()=>manage(null,'')))
+ drop(top,'');box.append(top);branch('',0)
+}
+function toastInDrawer(message){$('#location').textContent=message}
+function directory(){
+ const query=$('#query').value.trim()
+ const box=$('#entries')
+ $('#location').hidden=tab!=='Folders'||!!query
+ $('#newFolder').hidden=tab!=='Folders'||!!query
+ $('#location').textContent='Create in  ·  '+labelOf(chosen)
+ $('#addNote').title='Add to '+labelOf(chosen)
+ if(tab==='Folders'&&!query){
+  const scroll=box.scrollTop
+  box.replaceChildren();tree(box);box.scrollTop=scroll;return true
+ }
+ return false
+}
+function readPath(parts){
+ if(!Array.isArray(parts)||parts.length>100||parts.some(x=>typeof x!=='string'||!x.trim()||x.length>250))throw Error('Invalid folder path')
+ return parts.map(x=>x.trim())
+}
+function backup(){
+ flush()
+ const notes=all.map(n=>({...n,path:pathOf(n.folder)}))
+ download('Apotheosis-Notes.json',JSON.stringify({format:'apotheosis-notes-v2',folders:folders.map(f=>pathOf(f.id)),notes}))
+}
+function chapterIndex(){
+ const heads=[...E.querySelectorAll('h2,h3')]
+ modal('Chapter outline',heads.length?heads.map((x,i)=>'<button class="jump '+x.localName+'" data-i="'+i+'">'+esc(x.textContent)+'</button>').join(''):'<small>Use headings to create an outline.</small>')
+ inside.querySelectorAll('.jump').forEach(b=>b.onclick=()=>{M.close();jump(heads[b.dataset.i])})
+}
+let pagesForStudy=[],pageIndex=0,editorScroll=0
+function startReader(){
+ stopRecall();flush()
+ pagesForStudy=[]
+ let block=null,total=0
+ for(const node of E.childNodes){
+  if(node.nodeType===3&&!node.textContent.trim())continue
+  const head=node.nodeName==='H2'||node.nodeName==='H3'
+  const size=node.textContent.trim().split(/\s+/).length
+  if(!block||head||(total>140&&total+size>310)){
+   const label=head?node.textContent:(block?'Continued · '+block.label.replace(/^Continued · /,''):nameOf(note))
+   block={label,nodes:[]};total=0;pagesForStudy.push(block)
+  }
+  block.nodes.push(node);total+=size
+ }
+ if(!pagesForStudy.length)return toast('Write a little first, then study by section.')
+ // Keep a brief introduction with the first heading and avoid heading-only cards.
+ for(let i=pagesForStudy.length-2;i>=0;i--){
+  const section=pagesForStudy[i]
+  if(section.nodes.length===1&&section.nodes[0].textContent.length<130){
+   pagesForStudy[i+1].nodes.unshift(...section.nodes)
+   pagesForStudy.splice(i,1)
+  }
+ }
+ editorScroll=scrollY
+ pageIndex=0
+ try{pageIndex=Math.min(pagesForStudy.length-1,Math.max(0,Number(localStorage.getItem('notes-section-'+note.id))||0))}catch{}
+ $('#reader').hidden=false;document.body.classList.add('studying');turn(0)
+}
+function turn(by){
+ pageIndex=Math.max(0,Math.min(pagesForStudy.length-1,pageIndex+by))
+ const section=pagesForStudy[pageIndex],page=$('#readingPage')
+ page.innerHTML='<small>'+esc(labelOf(note.folder))+' · '+esc(nameOf(note))+'</small><article></article>'
+ for(const node of section.nodes)page.lastElementChild.append(node.cloneNode(true))
+ $('#position').textContent=(pageIndex+1)+' / '+pagesForStudy.length
+ $('#position').title='Choose section'
+ $('#previousChunk').disabled=pageIndex===0
+ $('#nextChunk').disabled=pageIndex===pagesForStudy.length-1
+ window.scrollTo(0,0)
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)page.animate([{opacity:.2,transform:'translateY(8px)'},{}],{duration:250})
+ try{localStorage.setItem('notes-section-'+note.id,pageIndex)}catch{}
+}
+function exitReader(go=true){
+ if($('#reader').hidden)return
+ $('#reader').hidden=true;document.body.classList.remove('studying')
+ $('#readingPage').replaceChildren();resize()
+ if(go){
+  const first=pagesForStudy[pageIndex].nodes[0]
+  if(first?.nodeType===1)first.scrollIntoView({block:'start'})
+  else window.scrollTo(0,editorScroll)
+ }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+$('#previousChunk').onclick=()=>turn(-1)
+$('#nextChunk').onclick=()=>turn(1)
+$('#closeReader').onclick=()=>exitReader()
+$('#position').onclick=()=>{
+ modal('Jump to section',pagesForStudy.map((p,i)=>'<button class="jump" data-i="'+i+'">'+(i+1)+' · '+esc(p.label)+'</button>').join(''))
+ inside.querySelectorAll('.jump').forEach(b=>b.onclick=()=>{M.close();turn(Number(b.dataset.i)-pageIndex)})
+}
+
+})
+</script><script>const $=s=>document.querySelector(s),E=$('#editor'),T=$('#title'),D=$('#drawer'),M=$('#modal'),P=$('#panel'),inside=$('#inside')
+const paths={
+ folder:'M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z',x:'M6 6l12 12M6 18L18 6',plus:'M4 12h16M12 4v16',more:'M4 12h.1M12 12h.1M20 12h.1',next:'M9 6l6 6-6 6',down:'M7 10l5 5 5-5',
+ star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',focus:'M9 4H4v5 M15 4h5v5 M4 15v5h5 M15 20h5v-5',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
+ book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',photo:'M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 6M11 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+ pen:'M3 21h12M4 18l3-3m-1-2 11-11 5 5-11 11z',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',import:'M12 15V3m-5 5 5-5 5 5M4 16v5h16v-5',
+ bold:'M6 4h8a4 4 0 0 1 0 8H6zm0 8h9a4 4 0 0 1 0 8H6z',italic:'M10 4h9M5 20h9M14 4l-5 16',underline:'M6 4v7a6 6 0 0 0 12 0V4M4 21h16',bullet:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
+ number:'M10 5h11M10 12h11M10 19h11M3 5l2-1v5M3 15q3-3 3 0l-3 4h4',quote:'M4 6h6v7l-5 5 2-6H4zM14 6h6v7l-5 5 2-6h-3z',
+ undo:'M8 4l-5 5 5 5M3 9h11a6 6 0 0 1 0 12h-4',redo:'M16 4l5 5-5 5M21 9H10a6 6 0 0 0 0 12h4',
+ trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',print:'M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6z',copy:'M8 8h12v13H8zM4 16V3h11',
+ link:'M9 15l6-6M8 10l-3 3a4.24 4.24 0 0 0 6 6l3-3M10 8l3-3a4.24 4.24 0 1 1 6 6l-3 3',list:'M4 5h16M4 12h11M4 19h14'}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+for(const b of document.querySelectorAll('[data-icon]')){b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon));if(b.title)b.setAttribute('aria-label',b.title)}
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const uid=()=>crypto.randomUUID(),nameOf=n=>n.title.trim()||'Untitled',plain=s=>{const d=document.createElement('div');d.innerHTML=s;return d.textContent}
+let db,all=[],note,range,tab='All',timer,flash,writing=Promise.resolve(),version=0
+function toast(msg){$('#toast').textContent=msg;$('#toast').hidden=false;clearTimeout(flash);flash=setTimeout(()=>$('#toast').hidden=true,3100)}
+function persist(...rows){
+ const structure=structuredClone(folders),changes=structuredClone(rows),v=++version
+ $('#status').textContent='Saving…'
+ writing=writing.then(()=>new Promise((ok,fail)=>{
+  const tx=db.transaction(['notes','library'],'readwrite');tx.objectStore('library').put(structure,'folders')
+  tx.oncomplete=ok;tx.onabort=()=>fail(tx.error)
+  for(let r of changes)tx.objectStore('notes').put(r)
+ })).then(()=>{if(v===version)$('#status').textContent='Saved'}).catch(()=>{$('#status').textContent='Save failed';toast('Storage unavailable. Export a backup before closing.')})
+ return writing
+}
+function sync(){
+ if(!note||document.body.classList.contains('recalling'))return
+ clearTimeout(timer)
+ note.html=E.innerHTML;note.title=T.value;note.updated=Date.now()
+ persist(note)
+}
+function schedule(){
+ $('#status').textContent='Saving…';clearTimeout(timer);timer=setTimeout(sync,240);metrics()
+}
+function flush(){if(note&&(E.innerHTML!==note.html||note.title!==T.value))sync()}
+window.addEventListener('pagehide',flush)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
+function resize(){T.style.height='0';T.style.height=T.scrollHeight+2+'px'}
+window.addEventListener('resize',resize)
+const marks=root=>[...root.querySelectorAll('mark,b,strong,span[style*="background-color"]')].filter(x=>x.textContent.trim()&&!x.parentElement.closest('mark,b,strong,span[style*="background-color"]')&&x.style.backgroundColor!=='transparent')
+function metrics(){
+ const text=E.innerText.trim(),words=text?text.split(/\s+/).length:0
+ $('#words').textContent=words+' words · '+Math.max(1,Math.ceil(words/200))+' min read'
+ $('#review').innerHTML=icon('pen')+marks(E).length+(marks(E).length===1?' keyword':' keywords')
+}
+function cover(){
+ $('#cover').hidden=!note.cover
+ if(note.cover==='Egypt')desert();else if(note.cover)landscape(note.cover)
+}
+function neighbors(){
+ const box=$('#neighbors')
+ box.replaceChildren()
+ const pages=here(note.folder)
+ const i=pages.indexOf(note)
+ for(const [neighbor,label] of [[pages[i-1],'Previous'],[pages[i+1],'Next']]){
+  const b=document.createElement('button');b.hidden=!neighbor
+  if(neighbor){
+   b.innerHTML='<small>'+label+'</small>'+esc(nameOf(neighbor))
+   b.onclick=()=>show(neighbor)
+  }
+  box.append(b)
+ }
+}
+function trail(){
+ neighbors()
+ $('#move').innerHTML=icon('book')+(pathOf(note.folder).map(esc).join(icon('next'))||'Library')
+ $('#star').classList.toggle('on',!!note.favorite)
+}
+function show(n){
+ stopRecall();exitReader(false);
+ flush();D.close();M.close();P.hidden=true;range=null;note=n
+ $('main').hidden=false;T.value=n.title;E.innerHTML=n.html
+ trail();cover();metrics();resize();window.scrollTo(0,0)
+ try{localStorage.setItem('apotheosis-folders-current',n.id)}catch{}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('main').animate([{opacity:.35,transform:'translateY(5px)'},{}],{duration:260})
+}
+function make(data={}){
+ const n={title:'',html:'',subject:note?.subject||'English',book:note?.book||'Class notes',...data,id:uid(),updated:Date.now(),trashed:false}
+ assign(n,data.folder??note?.folder??'');all.unshift(n);persist(n);show(n);T.focus();T.select()
+}
+async function init(){
+ try{
+ db=await new Promise((ok,no)=>{
+  let req=indexedDB.open('ApotheosisNotesFolders',1)
+  req.onupgradeneeded=()=>{req.result.createObjectStore('notes',{keyPath:'id'});req.result.createObjectStore('library')}
+  req.onsuccess=()=>ok(req.result);req.onerror=no
+ })
+ all=await new Promise((ok,no)=>{let r=db.transaction('notes').objectStore('notes').getAll();r.onsuccess=()=>ok(r.result);r.onerror=no})
+ folders=await new Promise((ok,no)=>{let r=db.transaction('library').objectStore('library').get('folders');r.onsuccess=()=>ok(r.result||[]);r.onerror=no})
+ if(!all.length){let old=[];try{old=await legacyNotes()}catch{}seed(old);await persist(...all)}
+ let last=localStorage.getItem('apotheosis-folders-current')
+ let n=all.find(x=>x.id===last&&!x.trashed)||all.find(x=>!x.trashed)
+ if(n)show(n);else make()
+ }catch{if(!all.length)seed();show(all[0]);$('#status').textContent='Backup required';toast('Browser storage unavailable. Export before closing.')}
+}
+function modal(title,html){
+ P.hidden=true;$('#heading').textContent=title;inside.innerHTML=html;M.showModal()
+}
+function jumps(elements,title){
+ modal(title,elements.length?elements.map((el,i)=>'<button class="jump" data-index="'+i+'"><small>'+esc(el.closest('li,p,blockquote')?.textContent.slice(0,92)||'Section '+(i+1))+'</small>'+esc(el.textContent)+'</button>').join(''):'<small>Bold or highlight text to collect keywords. Add headings for an outline.</small>')
+ for(const b of inside.querySelectorAll('.jump'))b.onclick=()=>{M.close();jump(elements[b.dataset.index])}
+}
+function jump(el){
+ el.scrollIntoView({block:'center'});el.animate([{backgroundColor:'#977330'},{}],{duration:1300})
+}
+function entries(){
+ const query=$('#query').value.toLowerCase(),box=$('#entries')
+ box.replaceChildren()
+ for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('on',b.dataset.tab===tab)
+ if(directory())return
+ const sorted=all.filter(n=>!!n.trashed===(tab==='Trash')&&(tab!=='Favorites'||n.favorite)).sort((a,b)=>(b.updated||0)-(a.updated||0)||a.book.localeCompare(b.book))
+ if(query)sorted.sort((a,b)=>Number(nameOf(b).toLowerCase().includes(query))-Number(nameOf(a).toLowerCase().includes(query)))
+ for(const n of sorted){
+  const doc=document.createElement('div');doc.innerHTML=n.html
+  const pieces=tab==='Highlights'?marks(doc):[doc]
+  pieces.forEach((part,index)=>{
+   const text=part.textContent.replace(/\s+/g,' ').trim()
+   if(![text,n.title,n.subject,n.book].join(' ').toLowerCase().includes(query))return
+   const item=document.createElement('div');item.className='entry'
+   item.innerHTML='<button><small>'+esc(labelOf(n.folder))+'</small>'+esc(nameOf(n))+'<span class="excerpt">'+esc(text.slice(0,130))+'</span></button><button title="'+(n.trashed?'Restore':'Favorite')+'" class="'+(n.favorite&&!n.trashed?'on':'')+'">'+icon(n.trashed?'undo':'star')+'</button>'
+   item.firstChild.onclick=()=>{if(n.trashed){n.trashed=false;persist(n)}show(n);if(tab==='Highlights')jump(marks(E)[index])}
+   item.lastChild.onclick=()=>{if(n.trashed)n.trashed=false;else n.favorite=!n.favorite;persist(n);trail();entries()}
+   box.append(item)
+  })
+ }
+ if(!box.childElementCount)box.innerHTML='<small>No matching notes.</small>'
+}
+$('#query').oninput=entries;$('#newFolder').onclick=()=>manage()
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;if(tab==='Folders')$('#query').value='';entries()}
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close()
+$('#brand').onclick=$('#library').onclick=library
+$('#addNote').onclick=()=>make({folder:chosen})
+$('#new').onclick=()=>make()
+$('#outline').onclick=chapterIndex
+$('#study').onclick=startReader
+$('#move').onclick=()=>organize()
+$('#star').onclick=()=>{note.favorite=!note.favorite;trail();persist(note)}
+$('#focus').onclick=()=>document.body.classList.toggle('focus')
+$('#review').onclick=()=>jumps(marks(E),'Keywords')
+T.oninput=()=>{resize();schedule()};T.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();E.focus()}}
+function keepCaretVisible(){
+ requestAnimationFrame(()=>{
+  const sel=getSelection()
+  if(!sel.rangeCount||!sel.isCollapsed||!E.contains(sel.anchorNode))return
+  const rect=sel.getRangeAt(0).getBoundingClientRect()
+  if(!rect.height)return
+  const ceiling=$('header').getBoundingClientRect().bottom+14
+  const floor=(document.body.classList.contains('focus')?innerHeight:dock.getBoundingClientRect().top)-24
+  if(rect.bottom>floor)window.scrollBy(0,rect.bottom-floor+18)
+  else if(rect.top<ceiling)window.scrollBy(0,rect.top-ceiling-18)
+ })
+}
+E.oninput=()=>{schedule();keepCaretVisible()}
+E.onkeyup=e=>{if(['ArrowUp','ArrowDown','End','Home'].includes(e.key))keepCaretVisible()}
+const toolsList=[['format','down','Text'],['bold','bold','Bold · Ctrl+B'],['italic','italic','Italic · Ctrl+I'],['underline','underline','Underline · Ctrl+U'],['highlight','pen','Highlight'],['insertUnorderedList','bullet','Bullet list'],['insertOrderedList','number','Numbered list'],['quote','quote','Quotation'],['photo','photo','Insert picture'],['undo','undo','Undo'],['redo','redo','Redo']]
+const dock=$('#dock')
+dock.innerHTML=toolsList.map(([tool,k,title],i)=>([1,5,9].includes(i)?'<hr>':'')+'<button data-tool="'+tool+'" title="'+title+'" aria-label="'+title+'">'+(i?'':'Text')+icon(k)+'</button>').join('')
+dockMotion(dock)
+document.addEventListener('selectionchange',()=>{
+ let s=getSelection()
+ if(!s.rangeCount||!E.contains(s.anchorNode)||!E.contains(s.focusNode))return
+ range=s.getRangeAt(0).cloneRange()
+ for(const key of ['bold','italic','underline','insertUnorderedList','insertOrderedList'])$('[data-tool='+key+']').classList.toggle('on',document.queryCommandState(key))
+})
+function restore(r=range){
+ E.focus({preventScroll:true})
+ let s=getSelection()
+ if(r&&E.contains(r.commonAncestorContainer)){s.removeAllRanges();s.addRange(r)}
+ else{s.selectAllChildren(E);s.collapseToEnd()}
+}
+function cmd(op,value=null,r=range){
+ if(E.contentEditable==='false')return
+ P.hidden=true;restore(r);document.execCommand(op,false,value);schedule()
+}
+for(const el of [P,dock])el.onmousedown=e=>e.preventDefault()
+function pop(anchor,options){
+ P.replaceChildren()
+ for(const [title,k,action] of options){
+  const b=document.createElement('button')
+  b.innerHTML=(k?.startsWith('#')?'<span class="swatch" style="background:'+k+'"></span>':k?icon(k):'')+esc(title)
+  b.onclick=()=>{P.hidden=true;action()}
+  P.append(b)
+ }
+ P.hidden=false
+ const r=anchor.getBoundingClientRect()
+ P.style.left=Math.max(8,Math.min(innerWidth-P.offsetWidth-8,r.left+r.width/2-P.offsetWidth/2))+'px'
+ P.style.top=Math.max(8,Math.min(innerHeight-P.offsetHeight-10,r.bottom+P.offsetHeight+12<innerHeight?r.bottom+6:r.top-P.offsetHeight-7))+'px'
+}
+document.addEventListener('pointerdown',e=>{if(!P.contains(e.target))P.hidden=true})
+function format(b){
+ pop(b,[['Paragraph','list',()=>cmd('formatBlock','p')],['Heading','list',()=>cmd('formatBlock','h2')],['Subheading','list',()=>cmd('formatBlock','h3')],['Quotation','quote',()=>cmd('formatBlock','blockquote')],['Clear formatting','x',()=>cmd('removeFormat')]])
+}
+function highlight(b){
+ pop(b,[['Gold','#735823'],['Sage','#245844'],['Blue','#274f77'],['Rose','#743e54'],['Remove','transparent']].map(([label,color])=>[label,color==='transparent'?'x':color,()=>cmd('hiliteColor',color)]))
+}
+dock.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const op=b.dataset.tool
+ if(op==='format')return format(b)
+ if(op==='highlight')return highlight(b)
+ if(op==='photo'){insertRange=range?.cloneRange();return $('#picture').click()}
+ if(op==='quote')return cmd('formatBlock','blockquote')
+ cmd(op)
+}
+function coverMenu(b){
+ pop(b,['Egypt','Mist','Coast','Dusk','No cover'].map(n=>[n,'photo',()=>{note.cover=n==='No cover'?'':n;cover();sync()}]))
+}
+$('#changeCover').onclick=e=>coverMenu(e.currentTarget)
+$('#more').onclick=e=>pop(e.currentTarget,[
+ ['Study sections','book',startReader],['Recall keywords','pen',recall],['Outline','list',chapterIndex],
+ ['Keywords','pen',()=>$('#review').click()],['Organize','folder',organize],['Page cover','photo',()=>coverMenu($('#more'))],
+ ['Duplicate','copy',()=>{flush();make({...note,title:nameOf(note)+' · Copy'})}],
+ ['Import file','import',()=>$('#file').click()],
+ ['Export note','download',()=>{flush();download(nameOf(note)+'.html',pageHTML(),'text/html')}],
+ ['Print / PDF','print',()=>window.print()],
+ ['Move to trash','trash',()=>{flush();note.trashed=true;persist(note);let n=all.find(x=>!x.trashed);if(n)show(n);else make();toast('Moved to Library → Trash')}]
+])
+let insertRange
+async function addPicture(file,r){
+ try{
+  if(!file||!/^image\/(png|jpeg|webp|gif)$/.test(file.type))throw Error()
+  const bitmap=await createImageBitmap(file)
+  const c=document.createElement('canvas'),scale=Math.min(1,2000/Math.max(bitmap.width,bitmap.height))
+  c.width=bitmap.width*scale;c.height=bitmap.height*scale;c.getContext('2d').drawImage(bitmap,0,0,c.width,c.height);bitmap.close()
+  if(!E.contains(r?.commonAncestorContainer||null)&&r)return toast('Select where to insert the picture again.')
+  cmd('insertHTML','<img alt="Class illustration" src="'+c.toDataURL('image/webp',.91)+'"><br>',r)
+ }catch{toast('Use a PNG, JPEG, GIF or WebP picture.')}
+}
+$('#picture').onchange=e=>{addPicture(e.target.files[0],insertRange);e.target.value=''}
+E.ondrop=e=>{
+ e.preventDefault()
+ let r=document.caretRangeFromPoint?.(e.clientX,e.clientY)
+ if(e.dataTransfer.files.length)addPicture(e.dataTransfer.files[0],r)
+ else cmd('insertText',e.dataTransfer.getData('text/plain'),r)
+}
+E.onclick=e=>{
+ if(e.target.tagName!=='IMG'||E.contentEditable==='false')return
+ const img=e.target
+ pop(img,[...['50%','75%','100%'].map(w=>[w+' width','photo',()=>{img.style.width=w;sync()}]),['Remove picture','trash',()=>{const r=new Range();r.selectNode(img);cmd('delete',null,r)}]])
+}
+function safe(html){
+ const root=document.createElement('template');root.innerHTML=html
+ function walk(node){
+  if(node.nodeType===3)return esc(node.data)
+  if(node.nodeType!==1)return ''
+  let tag=node.localName
+  if(['svg','script','style','iframe','object','noscript','template'].includes(tag))return ''
+  if(tag==='br')return '<br>'
+  if(tag==='img'){
+   const src=node.getAttribute('src')||''
+   return /^data:image\/(?:webp|png|jpeg|gif);base64,[a-z0-9+/=]+$/i.test(src)?'<img alt="Class illustration" style="width:'+(['50%','75%','100%'].includes(node.style.width)?node.style.width:'100%')+'" src="'+src+'">':''
+  }
+  let text=Array.from(node.childNodes,walk).join('')
+  if(tag==='h1')tag='h2'
+  if(!['b','i','strong','em','mark','u','ul','ol','li','blockquote','p','div','span','h2','h3','sub','sup','s'].includes(tag))return text
+  const bg=node.style.backgroundColor
+  return '<'+tag+(bg&&/^rgb[a]?\([0-9., %]+\)$/.test(bg)?' style="background-color:'+bg+'"':'')+'>'+text+'</'+tag+'>'
+ }
+ return Array.from(root.content.childNodes,walk).join('')
+}
+E.onpaste=e=>{
+ e.preventDefault();const data=e.clipboardData,photo=[...data.files].find(f=>f.type.startsWith('image/'))
+ if(photo)return addPicture(photo,range?.cloneRange())
+ if(data.getData('text/html'))cmd('insertHTML',safe(data.getData('text/html')))
+ else cmd('insertText',data.getData('text/plain'))
+}
+document.onkeydown=e=>{
+ if(document.querySelector('dialog[open]'))return
+ if(!$('#reader').hidden){
+  if(e.key==='Escape')exitReader()
+  if(e.key==='ArrowRight')turn(1)
+  if(e.key==='ArrowLeft')turn(-1)
+  return
+ }
+ if(document.body.classList.contains('recalling')&&e.key!=='Escape')return
+ if(e.key==='Escape'){stopRecall();P.hidden=true;document.body.classList.remove('focus')}
+ if(e.target===E&&e.key===' '&&!e.isComposing){
+  const sel=getSelection(),node=sel.anchorNode
+  const op={'#':'h2','##':'h3','>':'blockquote','-':'ul','1.':'ol'}[node?.textContent]
+  if(op&&node.nodeType===3&&sel.isCollapsed&&sel.anchorOffset===node.length&&node.parentNode.firstChild===node){
+   e.preventDefault()
+   const r=new Range();r.selectNodeContents(node);cmd('delete',null,r)
+   if(op==='ul'||op==='ol')document.execCommand(op==='ul'?'insertUnorderedList':'insertOrderedList')
+   else document.execCommand('formatBlock',false,op)
+   return
+  }
+ }
+ if(e.target===E&&e.key==='/'&&getSelection().isCollapsed&&!getSelection().anchorNode?.textContent.trim()){
+  e.preventDefault();format($('[data-tool=format]'))
+ }
+ if(e.metaKey||e.ctrlKey){
+  switch(e.key.toLowerCase()){
+   case 's':e.preventDefault();sync();break
+   case 'k':e.preventDefault();library();break
+   case 'h':if(e.shiftKey){e.preventDefault();cmd('hiliteColor','#735823')}break
+   case '2':case '3':if(e.altKey){e.preventDefault();cmd('formatBlock','h'+e.key)}break
+  }
+ }
+}
+function stopRecall(){
+ if(!document.body.classList.contains('recalling'))return
+ document.body.classList.remove('recalling');E.contentEditable='true';T.readOnly=false
+ E.innerHTML=note.html;range=null
+}
+function recall(){
+ stopRecall();flush()
+ const words=marks(E)
+ if(!words.length)return toast('Bold or highlight a phrase first.')
+ E.contentEditable='false';T.readOnly=true;document.body.classList.add('recalling')
+ let remaining=words.length
+ const update=()=>$('#recallCount').textContent=remaining?remaining+' hidden':'All revealed'
+ for(let word of words){
+  word.classList.add('masked');word.tabIndex=0
+  word.onclick=()=>{if(word.tabIndex===0){word.classList.remove('masked');word.tabIndex=-1;remaining--;update()}}
+  word.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();word.click()}}
+ }
+ update();words[0].scrollIntoView({block:'center'})
+ $('#revealAll').onclick=()=>words.filter(w=>w.tabIndex===0).forEach(w=>w.click())
+}
+$('#exitRecall').onclick=stopRecall
+function download(name,content,type='application/json'){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type}))
+ link.download=name.replace(/[\\/:*?"<>|]/g,'-');link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function pageHTML(){
+ return '<!doctype html><meta charset="utf-8"><title>'+esc(nameOf(note))+'</title><style>body{max-width:740px;margin:50px auto;padding:0 5%;font:18px/1.75 "Segoe UI",sans-serif;background:#090a0b;color:#eee}img{display:block;max-width:100%;margin:auto}blockquote{border-left:2px solid gray;padding-left:20px}mark{background:#594721;color:white}</style><h1>'+esc(nameOf(note))+'</h1>'+(note.cover?'<img src="'+$('canvas').toDataURL()+'">':'')+'<article>'+safe(note.html)+'</article>'
+}
+$('#backup').onclick=backup
+$('#importBtn').onclick=()=>$('#file').click()
+function markdown(s){
+ return s.split(/\r?\n/).map(line=>{
+  const tag=line.startsWith('### ')?'h3':line.startsWith('#')?'h2':line.startsWith('> ')?'blockquote':'p'
+  const body=esc(line.replace(/^(#{1,3}|>) /,'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>')
+  return '<'+tag+'>'+body+'</'+tag+'>'
+ }).join('')
+}
+$('#file').onchange=async e=>{
+ const files=[...e.target.files];e.target.value=''
+ try{
+  const batch=[],pathsToAdd=[]
+  for(const f of files){
+   const data=await f.text()
+   if(/\.json$/i.test(f.name)){
+    const obj=JSON.parse(data)
+    if(!['apotheosis-notes-v1','apotheosis-notes-v2'].includes(obj.format)||!Array.isArray(obj.notes))throw Error()
+    if(obj.folders)for(const path of obj.folders)pathsToAdd.push(readPath(path))
+    for(const n of obj.notes){
+     if(!['title','html'].every(k=>typeof n[k]==='string'))throw Error()
+     batch.push({order:Number.isFinite(n.order)?n.order:0,title:n.title,path:readPath(n.path??[n.subject,n.book].filter(Boolean)),html:safe(n.html),cover:['Egypt','Mist','Coast','Dusk'].includes(n.cover)?n.cover:'',favorite:!!n.favorite,trashed:!!n.trashed})
+    }
+   }else{
+    if(!/\.(txt|md|html?)$/i.test(f.name))throw Error()
+    const html=/\.html?$/i.test(f.name)?safe(data.match(/<article>([\s\S]+)<\/article>/i)?.[1]||data):/\.md$/i.test(f.name)?markdown(data):'<p>'+esc(data).replaceAll('\n','<br>')+'</p>'
+    batch.push({title:f.name.replace(/\.[^.]+$/,''),path:pathOf(D.open?chosen:note.folder),html})
+   }
+  }
+  if(!batch.length&&!pathsToAdd.length)return
+  flush()
+  const incoming=[...new Set(pathsToAdd.map(ensurePath))]
+  if(incoming.length){
+   const matched=incoming.map(folder)
+   folders=folders.map(f=>incoming.includes(f.id)?matched.shift():f)
+  }
+  for(const n of batch.sort((a,b)=>(a.order||0)-(b.order||0))){assign(n,ensurePath(n.path));delete n.path;n.id=uid();n.updated=Date.now();all.push(n)}
+  await persist(...batch)
+  show(batch.find(n=>!n.trashed)||note);toast('Imported '+batch.length+' as new notes')
+ }catch{alert('Choose text, Markdown, HTML or an Apotheosis Notes JSON backup.')}
+}
+init()
+</script></body></html>
+
+<!--MIT + Commons Clause License Condition v1.0
+
+Copyright (c) 2026 David Haz
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, and distribute the Software as part of an application, website, or product, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+## Commons Clause Restriction
+
+You may use this Software, including for any commercial purpose, so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.
+The same restriction covers the React Bits tools (Background Studio, Texture Lab, Shape Magic, Center Stage, Sound Lab and any tools added later) and the sounds in the sound library. You may not sell, sublicense, or redistribute the tools or the sounds themselves, or offer the tools or a substantially similar copy of them as a hosted service-whether alone, in a bundle, or as a ported version.
+What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.
+## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+-->

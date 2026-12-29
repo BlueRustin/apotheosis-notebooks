@@ -1,0 +1,12 @@
+{
+  "format": "apotheosis-notes-v2",
+  "folders": [["English", "Grammar", "Verbs"]],
+  "notes": [
+    {
+      "path": ["English", "Grammar", "Verbs"],
+      "order": 10,
+      "title": "Past perfect",
+      "html": "<h2>Which event happened first?</h2><p>When I arrived, the train <mark>had left</mark>.</p><p>The train left before I arrived. Use <strong>had + past participle</strong> for the earlier event.</p><h2>Check yourself</h2><p>How does the meaning change if you write ‘When I arrived, the train left’?</p><h3>Answer</h3><p>The second sentence suggests the train left at the time I arrived.</p>"
+    }
+  ]
+}

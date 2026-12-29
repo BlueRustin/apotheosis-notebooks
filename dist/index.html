@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>Apotheosis Notes</title><link rel="stylesheet" href="notes.css"></head>
+<body>
+<header><button id="brand" title="Open library"><svg viewBox="0 0 40 36"><path fill="currentColor" stroke="none" d="M1 32 18 2h5L7 32zm10 0 14-25 3 5-11 20zm10 0 9-16 9 16h-6l-3-6-3 6z"/></svg>Apotheosis <span>Notes</span></button>
+<nav><span id="status" role="status">Opening…</span><button id="library" data-icon="folder">Library</button><button id="new" data-icon="plus" title="New note"></button><button id="focus" data-icon="focus" title="Focus mode"></button><button id="more" data-icon="more" title="Note options"></button></nav></header>
+<main hidden>
+<div class="crumb"><button id="move" title="Change subject and notebook"></button><button id="outline" data-icon="list" title="Chapter outline"></button><button id="study" data-icon="book" title="Read section by section"></button><button id="star" data-icon="star" title="Favorite"></button></div>
+<textarea rows="1" id="title" aria-label="Note title" placeholder="Untitled" maxlength="240"></textarea>
+<div id="cover"><canvas aria-hidden="true"></canvas><button id="changeCover" data-icon="photo" title="Edit cover">Cover</button></div>
+<article id="editor" contenteditable="true" spellcheck="true" role="textbox" aria-label="Note body" aria-multiline="true" data-placeholder="Start writing, or type / for formatting"></article>
+<div class="stats"><span id="words"></span><button id="review" data-icon="pen"></button></div>
+<div id="neighbors"></div></main>
+<div id="dock" role="toolbar" aria-label="Formatting"></div>
+<div id="reader" hidden><div id="readingPage"></div><div id="readerBar"><button id="previousChunk" title="Previous section" data-icon="next"></button><button id="position"></button><button id="nextChunk" title="Next section" data-icon="next"></button><button id="closeReader" title="Return to editor" data-icon="x"></button></div></div><div id="recall"><small id="recallCount"></small><button id="revealAll">Reveal all</button><button class="primary" id="exitRecall">Done</button></div><div id="panel" class="popup" hidden></div>
+<dialog id="drawer"><div class="row"><h2>Library</h2><button data-icon="x" title="Close" data-close></button></div>
+<div class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Search all notes" aria-label="Search all notes"></div>
+<div class="row" id="tabs"><button data-tab="Folders">Folders</button><button data-tab="All">All</button><button data-tab="Favorites">Favorites</button><button data-tab="Highlights">Highlights</button><button data-tab="Trash">Trash</button></div>
+<div class="row folderTools"><small id="location"></small><button id="newFolder" data-icon="plus">Folder</button></div><div id="entries"></div>
+<div class="row base"><button id="addNote" class="primary" data-icon="plus">New note</button><button id="importBtn" data-icon="import">Import</button><button id="backup" data-icon="download">Backup</button></div></dialog>
+<dialog id="modal"><div class="row"><h2 id="heading"></h2><button data-close data-icon="x" title="Close"></button></div><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="picture" hidden type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+<input id="file" hidden type="file" multiple accept=".md,.txt,.html,.htm,.json">
+<script src="seed.js"></script><script src="art.js"></script><script src="folders.js"></script><script src="app.js"></script></body></html>
+
