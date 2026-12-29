@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>Apotheosis Notes</title><style>*{box-sizing:border-box}html{background:#090a0b;color:#f3f4f5;color-scheme:dark;font:16px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--line:#ffffff1a;--dim:#a1a5ab;--ice:#c5ddea}body{margin:0}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;color:var(--dim);border-radius:9px;padding:9px 10px;font-size:14px;font-weight:500;transition:color .18s,background .18s,transform .18s}button:is(:hover,:focus-visible,.on){color:#fff;background:#ffffff0d}button:active{transform:scale(.96)}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>Apotheosis Notes</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><style>*{box-sizing:border-box}html{background:#090a0b;color:#f3f4f5;color-scheme:dark;font:16px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--line:#ffffff1a;--dim:#a1a5ab;--ice:#c5ddea}body{margin:0}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;color:var(--dim);border-radius:9px;padding:9px 10px;font-size:14px;font-weight:500;transition:color .18s,background .18s,transform .18s}button:is(:hover,:focus-visible,.on){color:#fff;background:#ffffff0d}button:active{transform:scale(.96)}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header,nav,.row,.crumb,.stats,#dock,.search{display:flex;align-items:center}
 header{justify-content:space-between;height:76px;padding:0 3.6%;position:sticky;top:0;z-index:4;background:#090a0bf2;backdrop-filter:blur(16px)}
@@ -161,7 +161,29 @@ button:disabled{opacity:.35;cursor:default}
 <div id="toast" role="status" hidden></div>
 <input id="picture" hidden type="file" accept="image/png,image/jpeg,image/webp,image/gif">
 <input id="file" hidden type="file" multiple accept=".md,.txt,.html,.htm,.json">
-<script>const samples=[
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script>// KaTeX rendering for $...$ and $$...$$ in notes. Source tex kept in data-tex, restored on save.
+function renderMath(root){
+ if(!window.katex||!root)return
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('$')&&!n.parentElement.closest('.math,.katex,script,style')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT})
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode)
+ for(const node of nodes){
+  const parts=node.nodeValue.split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g)
+  if(parts.length<2)continue
+  const frag=document.createDocumentFragment()
+  for(const part of parts){
+   const m=part.match(/^\$\$([^$]+)\$\$$/)||part.match(/^\$([^$\n]+)\$$/)
+   if(m){const s=document.createElement('span');s.className='math';s.dataset.tex=m[1];s.dataset.display=part.startsWith('$$')?'1':'';try{katex.render(m[1],s,{displayMode:!!s.dataset.display,throwOnError:false,trust:false})}catch{s.textContent=part}frag.append(s)}
+   else if(part)frag.append(document.createTextNode(part))
+  }
+  node.replaceWith(frag)
+ }
+}
+function unrenderMath(html){
+ const d=document.createElement('div');d.innerHTML=html
+ for(const s of d.querySelectorAll('.math[data-tex]'))s.replaceWith(document.createTextNode((s.dataset.display?'$$':'$')+s.dataset.tex+(s.dataset.display?'$$':'$')))
+ return d.innerHTML
+}
+</script><script>const samples=[
   {
     "id": "tut-0",
     "title": "Discovering Tut",
@@ -663,13 +685,13 @@ function persist(...rows){
 function sync(){
  if(!note||document.body.classList.contains('recalling'))return
  clearTimeout(timer)
- note.html=E.innerHTML;note.title=T.value;note.updated=Date.now()
+ note.html=unrenderMath(E.innerHTML);note.title=T.value;note.updated=Date.now()
  persist(note)
 }
 function schedule(){
  $('#status').textContent='Saving…';clearTimeout(timer);timer=setTimeout(sync,240);metrics()
 }
-function flush(){if(note&&(E.innerHTML!==note.html||note.title!==T.value))sync()}
+function flush(){if(note&&(unrenderMath(E.innerHTML)!==note.html||note.title!==T.value))sync()}
 window.addEventListener('pagehide',flush)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
 function resize(){T.style.height='0';T.style.height=T.scrollHeight+2+'px'}
@@ -706,7 +728,7 @@ function trail(){
 function show(n){
  stopRecall();exitReader(false);
  flush();D.close();M.close();P.hidden=true;range=null;note=n
- $('main').hidden=false;T.value=n.title;E.innerHTML=n.html
+ $('main').hidden=false;T.value=n.title;E.innerHTML=n.html;renderMath(E)
  trail();cover();metrics();resize();window.scrollTo(0,0)
  try{localStorage.setItem('apotheosis-folders-current',n.id)}catch{}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('main').animate([{opacity:.35,transform:'translateY(5px)'},{}],{duration:260})

@@ -28,13 +28,13 @@ function persist(...rows){
 function sync(){
  if(!note||document.body.classList.contains('recalling'))return
  clearTimeout(timer)
- note.html=E.innerHTML;note.title=T.value;note.updated=Date.now()
+ note.html=unrenderMath(E.innerHTML);note.title=T.value;note.updated=Date.now()
  persist(note)
 }
 function schedule(){
  $('#status').textContent='Saving…';clearTimeout(timer);timer=setTimeout(sync,240);metrics()
 }
-function flush(){if(note&&(E.innerHTML!==note.html||note.title!==T.value))sync()}
+function flush(){if(note&&(unrenderMath(E.innerHTML)!==note.html||note.title!==T.value))sync()}
 window.addEventListener('pagehide',flush)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
 function resize(){T.style.height='0';T.style.height=T.scrollHeight+2+'px'}
@@ -71,7 +71,7 @@ function trail(){
 function show(n){
  stopRecall();exitReader(false);
  flush();D.close();M.close();P.hidden=true;range=null;note=n
- $('main').hidden=false;T.value=n.title;E.innerHTML=n.html
+ $('main').hidden=false;T.value=n.title;E.innerHTML=n.html;renderMath(E)
  trail();cover();metrics();resize();window.scrollTo(0,0)
  try{localStorage.setItem('apotheosis-folders-current',n.id)}catch{}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('main').animate([{opacity:.35,transform:'translateY(5px)'},{}],{duration:260})
