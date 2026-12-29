@@ -38,6 +38,7 @@ function seed(legacy=[]){
  for(const p of [['English','Hornbill','Prose'],['English','Hornbill','Poetry'],['English','Snapshots'],['English','Grammar'],['English','Writing skills'],['Physics'],['Chemistry'],['Mathematics']])ensurePath(p)
  const book=ensurePath(['English','Hornbill','Prose'])
  all=[assign(chapter(),book,0)]
+ for(const n of englishNotes)all.push(assign({id:'eng-'+n.title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),title:n.title,html:n.html,cover:n.cover||'',favorite:!!n.favorite},ensurePath(n.path),n.order||0))
  for(const n of legacy){
   const orig=samples.find(x=>x.id===n.id)
   if(orig&&orig.title===n.title&&orig.html===n.html&&orig.favorite===n.favorite&&!n.trashed&&orig.cover===n.cover&&n.subject===orig.subject&&n.book===orig.book)continue
