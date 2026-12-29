@@ -273,3 +273,14 @@ $('#position').onclick=()=>{
 }
 
 })
+function mergeSeed(){
+ const added=[]
+ for(const n of [...englishNotes,...pcmNotes]){
+  const id='eng-'+n.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+  const existing=all.find(x=>x.id===id)
+  if(existing){if(existing.html!==n.html&&!existing.userEdited){existing.html=n.html;existing.title=n.title;added.push(existing)}continue}
+  const note=assign({id,title:n.title,html:n.html,cover:n.cover||'',favorite:!!n.favorite},ensurePath(n.path),n.order||0)
+  all.push(note);added.push(note)
+ }
+ return added
+}

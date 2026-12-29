@@ -89,7 +89,7 @@ async function init(){
  })
  all=await new Promise((ok,no)=>{let r=db.transaction('notes').objectStore('notes').getAll();r.onsuccess=()=>ok(r.result);r.onerror=no})
  folders=await new Promise((ok,no)=>{let r=db.transaction('library').objectStore('library').get('folders');r.onsuccess=()=>ok(r.result||[]);r.onerror=no})
- if(!all.length){let old=[];try{old=await legacyNotes()}catch{}seed(old);await persist(...all)}
+ if(!all.length){let old=[];try{old=await legacyNotes()}catch{}seed(old);await persist(...all)}else{const added=mergeSeed();if(added.length)await persist(...added)}
  let last=localStorage.getItem('apotheosis-folders-current')
  let n=all.find(x=>x.id===last&&!x.trashed)||all.find(x=>!x.trashed)
  if(n)show(n);else make()

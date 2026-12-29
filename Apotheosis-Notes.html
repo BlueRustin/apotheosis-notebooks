@@ -655,6 +655,17 @@ $('#position').onclick=()=>{
 }
 
 })
+function mergeSeed(){
+ const added=[]
+ for(const n of [...englishNotes,...pcmNotes]){
+  const id='eng-'+n.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+  const existing=all.find(x=>x.id===id)
+  if(existing){if(existing.html!==n.html&&!existing.userEdited){existing.html=n.html;existing.title=n.title;added.push(existing)}continue}
+  const note=assign({id,title:n.title,html:n.html,cover:n.cover||'',favorite:!!n.favorite},ensurePath(n.path),n.order||0)
+  all.push(note);added.push(note)
+ }
+ return added
+}
 </script><script>const $=s=>document.querySelector(s),E=$('#editor'),T=$('#title'),D=$('#drawer'),M=$('#modal'),P=$('#panel'),inside=$('#inside')
 const paths={
  folder:'M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z',x:'M6 6l12 12M6 18L18 6',plus:'M4 12h16M12 4v16',more:'M4 12h.1M12 12h.1M20 12h.1',next:'M9 6l6 6-6 6',down:'M7 10l5 5 5-5',
@@ -746,7 +757,7 @@ async function init(){
  })
  all=await new Promise((ok,no)=>{let r=db.transaction('notes').objectStore('notes').getAll();r.onsuccess=()=>ok(r.result);r.onerror=no})
  folders=await new Promise((ok,no)=>{let r=db.transaction('library').objectStore('library').get('folders');r.onsuccess=()=>ok(r.result||[]);r.onerror=no})
- if(!all.length){let old=[];try{old=await legacyNotes()}catch{}seed(old);await persist(...all)}
+ if(!all.length){let old=[];try{old=await legacyNotes()}catch{}seed(old);await persist(...all)}else{const added=mergeSeed();if(added.length)await persist(...added)}
  let last=localStorage.getItem('apotheosis-folders-current')
  let n=all.find(x=>x.id===last&&!x.trashed)||all.find(x=>!x.trashed)
  if(n)show(n);else make()
